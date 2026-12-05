@@ -8,7 +8,7 @@ reMarkable タブレットを、自分の使い方に合わせて少しだけ改
 rm-tweaks is a collection of [XOVI](https://github.com/asivery/xovi) extensions
 (`.qmd` files for qt-resource-rebuilder). A reboot always returns the tablet to stock.
 
-**Website / 解説ページ:** https://rm-tweaks.com/ (English: https://rm-tweaks.com/en/)
+**Website / 解説ページ:** https://rm-tweaks.com/ (English: https://rm-tweaks.com/en/ ・ 日本語: https://rm-tweaks.com/ja/)
 
 > **Unofficial and provided without warranty. Use entirely at your own risk.**
 > 非公式・無保証です。すべて自己責任で使用してください。
@@ -20,10 +20,18 @@ rm-tweaks is a collection of [XOVI](https://github.com/asivery/xovi) extensions
 |---|---|---|---|
 | [hide-back-to-page-bar](extensions/hide-back-to-page-bar/) | Hides the "Back to page N" bar shown after following a PDF link | 3.29 | Paper Pro Move 3.29.1.0 |
 
+## PDF templates
+
+| Template | What it is | Made for | License |
+|---|---|---|---|
+| [IndexNotebook60](https://rm-tweaks.com/en/templates/index-notebook-60/) | An index that links to 60 long grid notebooks | Paper Pro Move | CC BY-NC 4.0 |
+
+PDF templates need no XOVI. Send the PDF to the tablet like any other PDF.
+
 ## Install
 
 1. Set up XOVI and qt-resource-rebuilder (once), using the setup page for your
-   OS version: `web/setup/<os-version>/` (Japanese) / `web/en/setup/<os-version>/` (English)
+   OS version: https://rm-tweaks.com/en/setup/ (English) / https://rm-tweaks.com/ja/setup/ (Japanese)
 2. Copy the tweak's `.qmd` file for your OS version to
    `/home/root/xovi/exthome/qt-resource-rebuilder/`
 3. Run `xovi/start`
@@ -36,9 +44,13 @@ factory-resets the device.
 ```
 extensions/<tweak>/<os-version>/*.qmd   the tweak files (source of truth)
 extensions/<tweak>/README.md            per-tweak notes
-web/                                    website (ja at /, en at /en/)
-web/setup/<os-version>/                 setup page for one OS version
-web/<tweak>/<os-version>/               tweak page for one OS version
+web/index.html                          entry page: sends visitors to /ja/ or /en/ by browser language
+web/ja/, web/en/                        Japanese and English pages (same layout under each)
+web/{ja,en}/setup/<os-version>/         setup page for one OS version
+web/{ja,en}/<tweak>/<os-version>/       tweak page for one OS version
+web/{ja,en}/templates/<template>/       PDF template page
+web/files/<template>/                   the template PDF and its preview images
+web/_redirects                          Cloudflare Pages redirects (old Japanese addresses to /ja/)
 tools/build.py                          builds the website into site/
 site.json                               repository URL used by the website
 LICENSE, LICENSES/                      MIT, plus full texts of other licenses used
@@ -89,6 +101,7 @@ an `SPDX-License-Identifier` line. The full texts are in [LICENSES/](LICENSES/).
 |---|---|
 | everything else | MIT |
 | `extensions/hide-back-to-page-bar/` | GPL-3.0-only (based on a GPL-licensed work) |
+| `web/files/` (PDF templates and their previews) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (the design; embedded fonts follow their own authors' terms) |
 
 ## Credits
 

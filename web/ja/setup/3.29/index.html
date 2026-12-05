@@ -8,17 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" hreflang="ja" href="https://rm-tweaks.com/ja/setup/3.29/">
+<link rel="alternate" hreflang="en" href="https://rm-tweaks.com/en/setup/3.29/">
+<link rel="alternate" hreflang="x-default" href="https://rm-tweaks.com/en/setup/3.29/">
 </head>
 <body>
 
 <header class="bar">
-  <a class="brand" href="/">rm-tweaks</a>
-  <nav><a href="/#tweaks">拡張機能</a><a href="/setup/" aria-current="page">共通の手順</a><a href="/#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/setup/3.29/" lang="en">English</a></nav>
+  <a class="brand" href="/ja/">rm-tweaks</a>
+  <nav><a href="/ja/#tweaks">拡張機能</a><a href="/ja/setup/" aria-current="page">共通の手順</a><a href="/ja/#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/setup/3.29/" lang="en">English</a></nav>
 </header>
 
 <section class="band hero"><div class="wrap">
   <h1>共通の手順（OS 3.29）：拡張機能を動かす土台を準備する</h1>
-  <p>rm-tweaks の拡張機能は、XOVI と qt-resource-rebuilder の上で動きます。このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/setup/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。最初に1回だけ行う導入の手順と、再起動したとき、OS を更新したとき、削除したいときの手順をまとめています。</p>
+  <p>rm-tweaks の拡張機能は、XOVI と qt-resource-rebuilder の上で動きます。このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/ja/setup/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。最初に1回だけ行う導入の手順と、再起動したとき、OS を更新したとき、削除したいときの手順をまとめています。</p>
   <div class="kv">
     <div><b>OS 3.29</b><span>このページの版</span></div>
     <div><b>約20分</b><span>開発者モードが有効な場合</span></div>
@@ -47,7 +50,7 @@
   <div class="warnbox">
     <h2>始める前に必ず読んでください</h2>
     <ul>
-      <li><b>すべて自己責任で行ってください。この手順やファイルを使ったことで生じたいかなる損害（データの消失、端末の故障・起動不能、メーカー保証の対象外になることなどを含む）についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/#disclaimer">免責事項</a>に同意したものとみなします。</li>
+      <li><b>すべて自己責任で行ってください。この手順やファイルを使ったことで生じたいかなる損害（データの消失、端末の故障・起動不能、メーカー保証の対象外になることなどを含む）についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/ja/#disclaimer">免責事項</a>に同意したものとみなします。</li>
       <li>reMarkable 社の公式機能ではなく、同社のサポートの対象外です。開発者モードによる不具合は、メーカー保証の対象外です。</li>
       <li><b>Paper Pro と Paper Pro Move は「開発者モード」が必要です。有効にすると端末が初期化されます。</b>先にクラウド同期などでノートを守ってください。reMarkable 2 は開発者モードなしで ssh で接続できます。</li>
       <li><b>このページは OS 3.29 用です。</b>拡張機能も、OS 3.29 用のページの手順で入れてください。</li>
@@ -63,7 +66,7 @@
   <h2>XOVI を入れる</h2>
   <ol class="steps">
     <li><h3>OS のバージョンを確認する</h3>
-      <p>タブレットの設定にあるソフトウェア情報でバージョンを確認します。<b>3.29 でなければ、このページの手順は使わず</b>、<a href="/setup/">版の一覧</a>から自分の版のページを開いてください。</p></li>
+      <p>タブレットの設定にあるソフトウェア情報でバージョンを確認します。<b>3.29 でなければ、このページの手順は使わず</b>、<a href="/ja/setup/">版の一覧</a>から自分の版のページを開いてください。</p></li>
     <li><h3>開発者モードを有効にする（Paper Pro・Move のみ）</h3>
       <p>すでに有効なら飛ばしてください。手順は reMarkable の公式ページ（<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a>／<a href="https://developer.remarkable.com/documentation/developer-mode">開発者向け解説</a>）に従ってください。<b>有効にすると端末が初期化されます。</b></p></li>
     <li><h3>ssh のパスワードを確認して、タブレットに入る</h3>
@@ -86,7 +89,7 @@ ls ~/xovi</pre></div>
       <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/rebuild_hashtable</pre></div>
       <p><code>Please press enter to continue:</code> と出たら Enter を押します。途中で画面ロックが出たら、<b>タブレットで</b>パスコードを入力してください。約2分かかり、その間に2回再起動します。<code>Hashtable rebuilt.</code> と出たら完了です。</p></li>
   </ol>
-  <div class="note"><b>次は：</b><a href="/#tweaks">使いたい拡張機能</a>の <b>OS 3.29 のページ</b>に進み、ファイルを置いて XOVI を起動します。</div>
+  <div class="note"><b>次は：</b><a href="/ja/#tweaks">使いたい拡張機能</a>の <b>OS 3.29 のページ</b>に進み、ファイルを置いて XOVI を起動します。</div>
 </div></section>
 
 <section class="band alt" id="reboot"><div class="wrap">
@@ -100,7 +103,7 @@ ls ~/xovi</pre></div>
 
 <section class="band" id="update"><div class="wrap">
   <h2>OS を更新するとき</h2>
-  <p>OS を更新すると、対応表の作り直しが必ず必要になります。拡張機能は OS のバージョンごとに作られているので、新しい OS では効かなくなることがあります。<b>更新する前に、<a href="/setup/">共通の手順の版の一覧</a>と、トップページの<a href="/#status">対応状況</a>に新しいバージョンが載っているか確認してください。</b>載っていれば、更新したあとはその版のページの手順に従います。急ぎでなければ、タブレットの設定で自動更新をオフにしておくのがおすすめです。</p>
+  <p>OS を更新すると、対応表の作り直しが必ず必要になります。拡張機能は OS のバージョンごとに作られているので、新しい OS では効かなくなることがあります。<b>更新する前に、<a href="/ja/setup/">共通の手順の版の一覧</a>と、トップページの<a href="/ja/#status">対応状況</a>に新しいバージョンが載っているか確認してください。</b>載っていれば、更新したあとはその版のページの手順に従います。急ぎでなければ、タブレットの設定で自動更新をオフにしておくのがおすすめです。</p>
   <ol class="steps">
     <li><h3>更新する前に、Vellum で入れたものの対応状況を確かめる</h3>
       <div class="cmd"><span class="where rm">タブレット</span><pre>exec bash --login
@@ -162,9 +165,9 @@ vellum self uninstall --all</pre></div>
 </div></section>
 
 <footer class="band foot"><div class="wrap">
-  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="/#disclaimer">免責事項</a>）。</p>
+  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="/ja/#disclaimer">免責事項</a>）。</p>
   <p>reMarkable は reMarkable AS の商標です。rm-tweaks は reMarkable 社とは関係のない非公式プロジェクトです。</p>
-  <p><a href="/">トップ</a> ・ <a href="/setup/">共通の手順の版の一覧</a> ・ <a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/setup/3.29/" lang="en">English</a></p>
+  <p><a href="/ja/">トップ</a> ・ <a href="/ja/setup/">共通の手順の版の一覧</a> ・ <a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/setup/3.29/" lang="en">English</a></p>
 </div></footer>
 
 <script src="/assets/site.js"></script>

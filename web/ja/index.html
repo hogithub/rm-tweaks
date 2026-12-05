@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rm-tweaks — reMarkable の小さな改造集</title>
+<meta name="description" content="reMarkable タブレットを、自分の使い方に合わせて少しだけ改造する XOVI 拡張集。非公式・無保証。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" hreflang="ja" href="https://rm-tweaks.com/ja/">
+<link rel="alternate" hreflang="en" href="https://rm-tweaks.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://rm-tweaks.com/">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/ja/">rm-tweaks</a>
+  <nav><a href="#tweaks">拡張機能</a><a href="#templates">PDF テンプレート</a><a href="/ja/setup/">共通の手順</a><a href="#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/" lang="en">English</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h1>reMarkable を、自分の使い方に合わせて少しだけ改造する</h1>
+      <p>rm-tweaks は、reMarkable タブレットの画面や動きを小さく調整する拡張機能の集まりです。<a href="https://github.com/asivery/xovi" style="color:#fff">XOVI</a> の仕組みの上で動き、タブレットを再起動すればいつでも元の状態に戻ります。</p>
+      <p><a class="btn" href="/ja/setup/" style="background:#fff;color:#00653b;margin-top:10px">はじめての方は「共通の手順」から</a></p>
+    </div>
+    <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
+      <rect x="24" y="16" width="204" height="300" rx="16" fill="#0b3d27" opacity=".35"/>
+      <rect x="18" y="10" width="204" height="300" rx="16" fill="#f7f8f6" stroke="#0b0b10" stroke-width="3"/>
+      <rect x="34" y="28" width="172" height="264" rx="4" fill="#fff"/>
+      <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/><line x1="48" y1="174" x2="192" y2="174"/><line x1="48" y1="200" x2="192" y2="200"/></g>
+      <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="128" y="150" width="62" height="40" rx="3" fill="#ffe98a" transform="rotate(-6 159 170)"/>
+      <path d="M138 166h40M138 176h28" stroke="#8a7a2a" stroke-width="2" stroke-linecap="round" transform="rotate(-6 159 170)"/>
+      <rect x="44" y="236" width="152" height="38" rx="6" fill="#0b0b10" opacity=".18"/>
+      <text x="120" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#0b0b10" opacity=".45">Back to page 3</text>
+      <line x1="40" y1="282" x2="200" y2="228" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+      <line x1="40" y1="228" x2="200" y2="282" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+    </svg></div>
+  </div>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>現在の対象バージョン</span></div>
+    <div><b>1 個</b><span>公開中の拡張機能</span></div>
+    <div><b>Paper Pro Move</b><span>動作確認した端末</span></div>
+    <div><b>MIT</b><span>ライセンス（一部 GPL-3.0）</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="tweaks"><div class="wrap">
+  <h2>拡張機能</h2>
+  <div class="cards">
+    <a class="card" href="/ja/hide-back-to-page-bar/">
+      <b>Back to page の帯を消す</b>
+      <span>PDF のリンクで別のページに飛んだあと、画面の下に出る「Back to page N」の帯を表示しないようにします。</span>
+      <div class="tags"><span class="tag">OS 3.29</span><span class="tag">PDF</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="band" id="templates"><div class="wrap">
+  <h2>PDF テンプレート</h2>
+  <p>XOVI などの準備は要りません。PDF をタブレットに送るだけで使えます。</p>
+  <div class="cards">
+    <a class="card" href="/ja/templates/index-notebook-60/">
+      <b>IndexNotebook60</b>
+      <span>目次から60冊分の縦長ノートへ、リンクで飛べるノート。目次の番号を押すと開き、「&lt;」で目次に戻ります。</span>
+      <div class="tags"><span class="tag">Paper Pro Move</span><span class="tag">PDF</span><span class="tag">CC BY-NC 4.0</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="band alt" id="start"><div class="wrap">
+  <h2>使い方の流れ</h2>
+  <ol class="steps">
+    <li><h3>注意事項と免責事項を読む</h3><p>このページの<a href="#disclaimer">免責事項</a>に同意できる場合だけ使ってください。</p></li>
+    <li><h3>XOVI を入れる（最初の1回だけ）</h3><p><a href="/ja/setup/">共通の手順</a>から自分のタブレットの OS の版のページを開き、その手順で拡張機能を動かす土台を準備します。約20分です。</p></li>
+    <li><h3>使いたい拡張機能を入れる</h3><p>各拡張機能の、同じ OS の版のページの手順で、ファイルを1つ置くだけです。</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="status"><div class="wrap">
+  <h2>対応状況</h2>
+  <p>動作を確認した組み合わせだけを載せています。載っていない OS バージョンでは使わないでください。</p>
+  <table class="stack">
+    <thead><tr><th>拡張機能</th><th>OS</th><th>確認した端末</th><th>確認日</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/ja/hide-back-to-page-bar/3.29/">Back to page の帯を消す</a></td><td class="nowrap">3.29.1.0</td><td>Paper Pro Move</td><td class="nowrap">2026-12-05</td></tr>
+    </tbody>
+  </table>
+  <p class="legend">新しい OS への対応や、問い合わせへの回答は約束していません。</p>
+</div></section>
+
+<section class="band alt" id="disclaimer"><div class="wrap">
+  <h2>免責事項</h2>
+  <ol>
+    <li>rm-tweaks のページ、手順、配布ファイル（以下「本手順等」）は、<b>無保証かつ現状のまま</b>提供します。正確性、完全性、動作、特定の目的への適合性について、明示・黙示を問わず一切保証しません。</li>
+    <li>本手順等の利用（開発者モードの有効化、XOVI・Vellum などの第三者ソフトウェアの導入、OS の更新を含む）によって生じた<b>データの消失、端末の故障・起動不能、メーカー保証の対象外となること、その他いかなる直接的・間接的な損害についても、rm-tweaks の作者および関係者は一切の責任を負わず、補償も行いません。</b></li>
+    <li>rm-tweaks は reMarkable 社とは関係のない非公式のプロジェクトであり、同社の承認や保証を受けたものではありません。同社のサポートの対象外です。</li>
+    <li>本手順等で使う第三者のソフトウェア（XOVI、qt-resource-rebuilder、Vellum など）は、それぞれの作者が定めるライセンスと条件に従います。</li>
+    <li>配布ファイルには、それぞれのファイルに記載したライセンス（MIT または GNU GPL v3.0。PDF テンプレートは CC BY-NC 4.0）が適用され、そのライセンスの無保証および責任の制限に関する定めに従います。</li>
+    <li><b>本手順等を実行した時点で、本免責事項に同意したものとみなします。</b>同意できない場合は使用しないでください。</li>
+    <li>内容は予告なく変更することがあります。</li>
+  </ol>
+</div></section>
+
+<section class="band" id="report"><div class="wrap">
+  <h2>不具合を見つけたら</h2>
+  <p><a href="{{REPO_URL}}/issues">GitHub の Issues</a> に、端末の種類、OS のバージョン、起きたこと、ログ（各ページの「困ったとき」を参照）を書いてください。すべてに対応できるとは限りません。</p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="#disclaimer">免責事項</a>）。</p>
+  <p>reMarkable は reMarkable AS の商標です。rm-tweaks は reMarkable 社とは関係のない非公式プロジェクトです。XOVI と qt-resource-rebuilder（asivery）の上で動作します。各拡張の元になった作品のクレジットは、それぞれのファイルに記載しています。</p>
+  <p><a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/" lang="en">English</a></p>
+</div></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

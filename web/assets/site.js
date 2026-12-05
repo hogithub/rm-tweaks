@@ -29,6 +29,14 @@
       .catch(() => { el.textContent = T.fail; });
   }
 
+  // Remember the language a visitor picks with the "English" / "日本語" links.
+  // The entry page (/) uses it before the browser language (see web/index.html).
+  for (const a of document.querySelectorAll('a[lang="ja"], a[lang="en"]')) {
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('rm-tweaks-lang', a.getAttribute('lang')); } catch (e) {}
+    });
+  }
+
   // Copy buttons on every command block.
   for (const box of document.querySelectorAll('.cmd')) {
     const pre = box.querySelector('pre');

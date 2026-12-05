@@ -8,12 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" hreflang="ja" href="https://rm-tweaks.com/ja/hide-back-to-page-bar/3.29/">
+<link rel="alternate" hreflang="en" href="https://rm-tweaks.com/en/hide-back-to-page-bar/3.29/">
+<link rel="alternate" hreflang="x-default" href="https://rm-tweaks.com/en/hide-back-to-page-bar/3.29/">
 </head>
 <body>
 
 <header class="bar">
-  <a class="brand" href="/">rm-tweaks</a>
-  <nav><a href="/#tweaks">拡張機能</a><a href="/setup/">共通の手順</a><a href="/#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/hide-back-to-page-bar/3.29/" lang="en">English</a></nav>
+  <a class="brand" href="/ja/">rm-tweaks</a>
+  <nav><a href="/ja/#tweaks">拡張機能</a><a href="/ja/setup/">共通の手順</a><a href="/ja/#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/hide-back-to-page-bar/3.29/" lang="en">English</a></nav>
 </header>
 
 <section class="band hero"><div class="wrap">
@@ -21,7 +24,7 @@
     <div>
       <h1>Back to page の帯を消す（OS 3.29）</h1>
       <p>PDF のリンクで別のページに飛ぶと、画面の下に「Back to page N」の帯が出ます。この拡張機能は、その帯を表示しないようにします。リンクの多い PDF（目次から各ページへ飛ぶノートなど）で、画面がすっきりします。</p>
-      <p>このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/hide-back-to-page-bar/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。</p>
+      <p>このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/ja/hide-back-to-page-bar/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。</p>
     </div>
     <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
       <rect x="24" y="16" width="204" height="300" rx="16" fill="#0b3d27" opacity=".35"/>
@@ -66,9 +69,9 @@
   <div class="warnbox">
     <h2>始める前に</h2>
     <ul>
-      <li><b>すべて自己責任で行ってください。いかなる損害についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/#disclaimer">免責事項</a>に同意したものとみなします。</li>
-      <li><b>OS 3.29 専用です。</b>ほかのバージョンでは使わないでください。ほかの版の方は<a href="/hide-back-to-page-bar/">版の一覧</a>へ。</li>
-      <li>先に<a href="/setup/3.29/">共通の手順（OS 3.29）</a>で XOVI を入れておく必要があります。</li>
+      <li><b>すべて自己責任で行ってください。いかなる損害についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/ja/#disclaimer">免責事項</a>に同意したものとみなします。</li>
+      <li><b>OS 3.29 専用です。</b>ほかのバージョンでは使わないでください。ほかの版の方は<a href="/ja/hide-back-to-page-bar/">版の一覧</a>へ。</li>
+      <li>先に<a href="/ja/setup/3.29/">共通の手順（OS 3.29）</a>で XOVI を入れておく必要があります。</li>
       <li><code>hide-hyperlink-back-button</code> とは一緒に使えません（同じ場所を書き換えるため）。入っている場合は <code>vellum del hide-hyperlink-back-button</code> で外してください。</li>
     </ul>
   </div>
@@ -101,7 +104,7 @@ systemctl restart xochitl</pre></div>
   <table class="stack">
     <thead><tr><th>症状</th><th>やること</th></tr></thead>
     <tbody>
-      <tr><td>帯がまた出るようになった</td><td>再起動で XOVI が止まっています。<a href="/setup/3.29/#reboot">再起動したら</a>の手順で <code>xovi/start</code>。</td></tr>
+      <tr><td>帯がまた出るようになった</td><td>再起動で XOVI が止まっています。<a href="/ja/setup/3.29/#reboot">再起動したら</a>の手順で <code>xovi/start</code>。</td></tr>
       <tr><td><code>xovi/start</code> 後も帯が出る</td><td>ファイルがあるか <code>ls ~/xovi/exthome/qt-resource-rebuilder/</code> で確認し、下のログを見る。</td></tr>
       <tr><td>画面がおかしい</td><td>タブレットを再起動して元に戻し、<a href="#remove">外す</a>の手順でファイルを消す。OS のバージョンと、ほかの拡張との衝突を確認する。</td></tr>
     </tbody>
@@ -118,9 +121,9 @@ systemctl restart xochitl</pre></div>
 </div></section>
 
 <footer class="band foot"><div class="wrap">
-  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="/#disclaimer">免責事項</a>）。</p>
+  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="/ja/#disclaimer">免責事項</a>）。</p>
   <p>reMarkable は reMarkable AS の商標です。rm-tweaks は reMarkable 社とは関係のない非公式プロジェクトです。この拡張機能の元になった作品のクレジットは、ファイルの冒頭に記載しています。</p>
-  <p><a href="/">トップ</a> ・ <a href="/hide-back-to-page-bar/">この拡張機能の版の一覧</a> ・ <a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/hide-back-to-page-bar/3.29/" lang="en">English</a></p>
+  <p><a href="/ja/">トップ</a> ・ <a href="/ja/hide-back-to-page-bar/">この拡張機能の版の一覧</a> ・ <a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/hide-back-to-page-bar/3.29/" lang="en">English</a></p>
 </div></footer>
 
 <script src="/assets/site.js"></script>

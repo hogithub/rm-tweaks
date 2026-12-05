@@ -1,0 +1,10 @@
+# Cloudflare Pages redirects (copied to the build output root by tools/build.py).
+# Japanese pages moved from / to /ja/ on 2026-12-05. Old addresses keep working.
+# Static rules must come before rules with a splat (*).
+/setup                    /ja/setup/                    301
+/hide-back-to-page-bar    /ja/hide-back-to-page-bar/    301
+/templates                /ja/templates/                301
+/templates/index-notebook-60/IndexNotebook60.pdf  /files/index-notebook-60/IndexNotebook60.pdf  301
+/setup/*                  /ja/setup/:splat              301
+/hide-back-to-page-bar/*  /ja/hide-back-to-page-bar/:splat  301
+/templates/*              /ja/templates/:splat          301
