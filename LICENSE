@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Exceptions: files that state a different license in an SPDX-License-Identifier
-line are licensed under that license instead. The full texts of those licenses
-are in the LICENSES/ directory. For example:
-
-  extensions/hide-back-to-page-bar/  GPL-3.0-only (LICENSES/GPL-3.0-only.txt)
