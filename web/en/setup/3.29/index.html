@@ -97,7 +97,10 @@ ls ~/xovi</pre></div>
   <p>A reboot stops XOVI, so all tweaks stop working. Nothing is broken. Connect over USB and run:</p>
   <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div>
   <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/start</pre></div>
-  <div class="note"><b>To start XOVI without a computer:</b> <a href="https://github.com/rmitchellscott/xovi-tripletap">tripletap</a> starts XOVI when you press the power button three times. Install it with <code>vellum add tripletap</code> after <code>exec bash --login</code>, and see its README for usage. It has not been tested by rm-tweaks.</div>
+  <div class="note"><b>To start XOVI without a computer:</b> with <a href="https://github.com/rmitchellscott/xovi-tripletap">tripletap</a> installed, just <b>press the power button three times in a row</b> after a restart and XOVI starts, so your tweaks work again (the screen restarts once). You install it only once: ssh into the tablet and run:
+    <div class="cmd"><span class="where rm">Tablet</span><pre>exec bash --login
+vellum add tripletap</pre></div>
+    tripletap only waits for the button presses; it does not start XOVI on its own (so it is not what the “Don’t” note below warns about). Tested on 2026-12-05 with Paper Pro Move (OS 3.29.1.0) and tripletap 1.1.1-r1: restart → press the power button three times → tweaks work. Other combinations have not been tested. See its README for details.</div>
   <div class="note warn"><b>Don’t:</b> edit the systemd files to start XOVI automatically at boot. This can cause a boot loop that requires manual recovery.</div>
 </div></section>
 

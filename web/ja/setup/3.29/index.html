@@ -97,7 +97,10 @@ ls ~/xovi</pre></div>
   <p>再起動すると XOVI は止まり、拡張機能はすべて効かなくなります。壊れたわけではありません。USB でつないで、次の2つを打てば戻ります。</p>
   <div class="cmd"><span class="where pc">パソコン</span><pre>ssh root@10.11.99.1</pre></div>
   <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/start</pre></div>
-  <div class="note"><b>パソコンなしで起動したい場合：</b>電源ボタンを3回押すだけで XOVI を起動できる <a href="https://github.com/rmitchellscott/xovi-tripletap">tripletap</a> があります。<code>exec bash --login</code> のあと <code>vellum add tripletap</code> で入ります。使い方はリンク先の README を確認してください。rm-tweaks では動作を確認していません。</div>
+  <div class="note"><b>パソコンなしで起動したい場合：</b><a href="https://github.com/rmitchellscott/xovi-tripletap">tripletap</a> を入れると、再起動したあと<b>電源ボタンを3回続けて押すだけ</b>で XOVI が起動し、拡張機能が効くようになります（画面が一度立ち上げ直されます）。入れるのは1回だけで、タブレットに ssh で入って次を打ちます。
+    <div class="cmd"><span class="where rm">タブレット</span><pre>exec bash --login
+vellum add tripletap</pre></div>
+    tripletap は電源ボタンの操作を待つだけで、XOVI を勝手に起動するわけではありません（下の「やってはいけないこと」とは別物です）。2026-12-05 に Paper Pro Move（OS 3.29.1.0）・tripletap 1.1.1-r1 で、再起動 → 電源ボタン3回 → 拡張機能が効く、まで確認しました。ほかの組み合わせは確認していません。詳しくはリンク先の README を見てください。</div>
   <div class="note warn"><b>やってはいけないこと：</b>起動設定（systemd のファイル）を書き換えて XOVI を自動起動させないでください。起動が繰り返し失敗して、手作業での復旧が必要になります。</div>
 </div></section>
 
