@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共通の手順（OS 3.29）— rm-tweaks</title>
+<meta name="description" content="reMarkable OS 3.29 で rm-tweaks の拡張機能を動かすための XOVI の導入、再起動後の起動、OS 更新、削除の手順。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/">rm-tweaks</a>
+  <nav><a href="/#tweaks">拡張機能</a><a href="/setup/" aria-current="page">共通の手順</a><a href="/#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/setup/3.29/" lang="en">English</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <h1>共通の手順（OS 3.29）：拡張機能を動かす土台を準備する</h1>
+  <p>rm-tweaks の拡張機能は、XOVI と qt-resource-rebuilder の上で動きます。このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/setup/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。最初に1回だけ行う導入の手順と、再起動したとき、OS を更新したとき、削除したいときの手順をまとめています。</p>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>このページの版</span></div>
+    <div><b>約20分</b><span>開発者モードが有効な場合</span></div>
+    <div><b>USB ケーブル</b><span>パソコンとつなぐ</span></div>
+    <div><b>Wi-Fi</b><span>タブレット側で必要</span></div>
+  </div>
+</div></section>
+
+<nav class="toc"><div class="scroll">
+  <a href="#tested">動作確認した組み合わせ</a><a href="#before">始める前に</a><a href="#install">XOVI を入れる</a><a href="#reboot">再起動したら</a><a href="#update">OS を更新するとき</a><a href="#trouble">困ったとき</a><a href="#remove">元に戻す・削除</a><a href="#layout">タブレット内の配置</a>
+</div></nav>
+
+<section class="band" id="tested"><div class="wrap">
+  <h2>動作確認した組み合わせ</h2>
+  <p>このページの手順は、次の組み合わせで実際に入れて、動くことを確かめたものです。</p>
+  <table class="stack">
+    <thead><tr><th>確認日</th><th>端末</th><th>OS</th><th>xovi</th><th>qt-resource-rebuilder</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">2026-12-05</td><td>Paper Pro Move</td><td class="nowrap">3.29.1.0</td><td class="nowrap">0.3.3-r3</td><td>xovi-extensions 19.0.1</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>これ以外の組み合わせでは確認していません。</b>Vellum（下の手順で使うインストーラー）は、入れた時点で配布されている版を入れます。そのため、上の表と違う版の xovi や qt-resource-rebuilder が入ることがあり、その場合の動作は確認していません。</div>
+</div></section>
+
+<section class="band alt" id="before"><div class="wrap">
+  <div class="warnbox">
+    <h2>始める前に必ず読んでください</h2>
+    <ul>
+      <li><b>すべて自己責任で行ってください。この手順やファイルを使ったことで生じたいかなる損害（データの消失、端末の故障・起動不能、メーカー保証の対象外になることなどを含む）についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/#disclaimer">免責事項</a>に同意したものとみなします。</li>
+      <li>reMarkable 社の公式機能ではなく、同社のサポートの対象外です。開発者モードによる不具合は、メーカー保証の対象外です。</li>
+      <li><b>Paper Pro と Paper Pro Move は「開発者モード」が必要です。有効にすると端末が初期化されます。</b>先にクラウド同期などでノートを守ってください。reMarkable 2 は開発者モードなしで ssh で接続できます。</li>
+      <li><b>このページは OS 3.29 用です。</b>拡張機能も、OS 3.29 用のページの手順で入れてください。</li>
+      <li>XOVI はタブレットを再起動すると止まり、元の状態に戻ります。これは安全のための仕様です。</li>
+    </ul>
+  </div>
+  <h3>使うもの</h3>
+  <p>reMarkable、USB ケーブル、パソコン（Mac ならターミナル、Windows 10 以降なら PowerShell）、タブレットの Wi-Fi 接続。</p>
+  <p class="legend"><span class="where pc">パソコン</span> はパソコンのターミナルで、<span class="where rm">タブレット</span> はパソコンからタブレットに ssh で入った状態で打つコマンドです。</p>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <h2>XOVI を入れる</h2>
+  <ol class="steps">
+    <li><h3>OS のバージョンを確認する</h3>
+      <p>タブレットの設定にあるソフトウェア情報でバージョンを確認します。<b>3.29 でなければ、このページの手順は使わず</b>、<a href="/setup/">版の一覧</a>から自分の版のページを開いてください。</p></li>
+    <li><h3>開発者モードを有効にする（Paper Pro・Move のみ）</h3>
+      <p>すでに有効なら飛ばしてください。手順は reMarkable の公式ページ（<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a>／<a href="https://developer.remarkable.com/documentation/developer-mode">開発者向け解説</a>）に従ってください。<b>有効にすると端末が初期化されます。</b></p></li>
+    <li><h3>ssh のパスワードを確認して、タブレットに入る</h3>
+      <p>パスワードと IP アドレスはタブレットの設定の中に表示されます（場所は <a href="https://remarkable.guide/guide/access/ssh.html">remarkable.guide の SSH 解説</a>を参照）。USB でつないだ状態で、次を打ちます。</p>
+      <div class="cmd"><span class="where pc">パソコン</span><pre>ssh root@10.11.99.1</pre></div>
+      <p>初回は接続を続けるか聞かれるので <code>yes</code>。パスワードは入力しても画面に表示されません。</p></li>
+    <li><h3>Vellum（拡張機能のインストーラー）を入れる</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>wget --no-check-certificate -O bootstrap.sh https://github.com/vellum-dev/vellum-cli/releases/latest/download/bootstrap.sh
+echo "ae062f89dad4e3d5e6e44c1314293d966013a0d75a875e689503a5d005a61b53  bootstrap.sh" | sha256sum -c &amp;&amp; bash bootstrap.sh</pre></div>
+      <p>2行目は、ダウンロードしたファイルが本物かを確かめてからインストールします。<code>bootstrap.sh: OK</code> と出れば問題ありません。<b>確認用の値（sha256）は Vellum の更新で変わる</b>ので、<code>FAILED</code> と出たら <a href="https://github.com/vellum-dev/vellum-cli#installation">Vellum 公式 README</a> の最新の値に置き換えてください。</p></li>
+    <li><h3>bash に切り替える</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>exec bash --login</pre></div>
+      <p>ssh で入った直後のコマンド画面は Vellum の場所を知らないので、これを飛ばすと <code>vellum: command not found</code> になります。</p></li>
+    <li><h3>XOVI と qt-resource-rebuilder を入れる</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>vellum add xovi
+vellum add qt-resource-rebuilder
+ls ~/xovi</pre></div>
+      <p><code>xovi</code> だけでは本体しか入りません。<code>qt-resource-rebuilder</code> まで入れると、<code>start</code>・<code>stock</code>・<code>rebuild_hashtable</code>・<code>extensions.d</code>・<code>exthome</code> が揃います。</p></li>
+    <li><h3>名前の対応表（ハッシュテーブル）を作る</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/rebuild_hashtable</pre></div>
+      <p><code>Please press enter to continue:</code> と出たら Enter を押します。途中で画面ロックが出たら、<b>タブレットで</b>パスコードを入力してください。約2分かかり、その間に2回再起動します。<code>Hashtable rebuilt.</code> と出たら完了です。</p></li>
+  </ol>
+  <div class="note"><b>次は：</b><a href="/#tweaks">使いたい拡張機能</a>の <b>OS 3.29 のページ</b>に進み、ファイルを置いて XOVI を起動します。</div>
+</div></section>
+
+<section class="band alt" id="reboot"><div class="wrap">
+  <h2>再起動したら</h2>
+  <p>再起動すると XOVI は止まり、拡張機能はすべて効かなくなります。壊れたわけではありません。USB でつないで、次の2つを打てば戻ります。</p>
+  <div class="cmd"><span class="where pc">パソコン</span><pre>ssh root@10.11.99.1</pre></div>
+  <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/start</pre></div>
+  <div class="note"><b>パソコンなしで起動したい場合：</b>電源ボタンを3回押すだけで XOVI を起動できる <a href="https://github.com/rmitchellscott/xovi-tripletap">tripletap</a> があります。<code>exec bash --login</code> のあと <code>vellum add tripletap</code> で入ります。使い方はリンク先の README を確認してください。rm-tweaks では動作を確認していません。</div>
+  <div class="note warn"><b>やってはいけないこと：</b>起動設定（systemd のファイル）を書き換えて XOVI を自動起動させないでください。起動が繰り返し失敗して、手作業での復旧が必要になります。</div>
+</div></section>
+
+<section class="band" id="update"><div class="wrap">
+  <h2>OS を更新するとき</h2>
+  <p>OS を更新すると、対応表の作り直しが必ず必要になります。拡張機能は OS のバージョンごとに作られているので、新しい OS では効かなくなることがあります。<b>更新する前に、<a href="/setup/">共通の手順の版の一覧</a>と、トップページの<a href="/#status">対応状況</a>に新しいバージョンが載っているか確認してください。</b>載っていれば、更新したあとはその版のページの手順に従います。急ぎでなければ、タブレットの設定で自動更新をオフにしておくのがおすすめです。</p>
+  <ol class="steps">
+    <li><h3>更新する前に、Vellum で入れたものの対応状況を確かめる</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>exec bash --login
+vellum check-os 新しいバージョン番号</pre></div></li>
+    <li><h3>更新した後に、Vellum を合わせる</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>exec bash --login
+vellum upgrade</pre></div>
+      <p><code>vellum reenable</code> を案内されたら、それも実行します。</p></li>
+    <li><h3>拡張機能のファイルを新しい OS 用に入れ替える</h3>
+      <p>新しい OS 用の版がある拡張機能は、その版のページの手順でファイルを置き直します。まだない拡張機能は、<a href="#remove">いったん外して</a>ください。</p></li>
+    <li><h3>対応表を作り直して起動する</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/rebuild_hashtable
+xovi/start</pre></div></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="trouble"><div class="wrap">
+  <h2>困ったとき</h2>
+  <table class="stack">
+    <thead><tr><th>症状</th><th>原因</th><th>やること</th></tr></thead>
+    <tbody>
+      <tr><td><code>vellum: command not found</code></td><td>bash に切り替えていない</td><td><code>exec bash --login</code> を打ってからやり直す。または <code>/home/root/.vellum/bin/vellum</code> と場所を全部書く。</td></tr>
+      <tr><td><code>xovi/rebuild_hashtable</code> がない</td><td>XOVI の本体しか入っていない</td><td><code>vellum add qt-resource-rebuilder</code> を実行する。</td></tr>
+      <tr><td>拡張機能が効かなくなった</td><td>再起動で XOVI が止まった</td><td><a href="#reboot">再起動したら</a>の手順。</td></tr>
+      <tr><td><code>xovi/start</code> 後も効かない</td><td>ファイルがない、または読み込みに失敗した</td><td><code>ls ~/xovi/exthome/qt-resource-rebuilder/</code> で <code>hashtab</code> と拡張機能のファイルがあるか確認し、下のログを見る。</td></tr>
+      <tr><td>画面が立ち上がらない・表示がおかしい</td><td>OS のバージョンが合っていない、または拡張どうしの衝突</td><td>タブレットを再起動すれば元に戻る。そのあと原因になった拡張機能を外す。</td></tr>
+    </tbody>
+  </table>
+  <h3>読み込みのログを見る</h3>
+  <div class="cmd"><span class="where rm">タブレット</span><pre>journalctl -u xochitl -n 300 --no-pager | grep -i -E "qt-resource|qmldiff"</pre></div>
+</div></section>
+
+<section class="band" id="remove"><div class="wrap">
+  <h2>元に戻す・削除する</h2>
+  <h3>一時的に元のタブレットに戻す</h3>
+  <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/stock</pre></div>
+  <p>再起動するだけでも戻ります。</p>
+  <h3>拡張機能を1つ外す</h3>
+  <p>各拡張機能のページの「外す」の手順を使います。ファイルを1つ消して、画面を再起動するだけです。</p>
+  <h3>XOVI と Vellum をまるごと消す</h3>
+  <div class="cmd"><span class="where rm">タブレット</span><pre>exec bash --login
+vellum self uninstall --all</pre></div>
+  <p>Vellum で入れたものは一緒に消えます。手で置いた拡張機能のファイルが残っている場合は、<code>~/xovi</code> を確認してください。</p>
+</div></section>
+
+<section class="band alt" id="layout"><div class="wrap">
+  <h2>タブレット内の配置</h2>
+  <div class="cmd"><pre>/home/root/
+├─ .vellum/bin/vellum              ← Vellum（bash のときだけ名前で呼べる）
+└─ xovi/
+   ├─ xovi.so                      ← XOVI 本体
+   ├─ start / stock                ← 起動 / 元に戻す
+   ├─ rebuild_hashtable            ← 対応表を作る
+   ├─ extensions.d/
+   │  └─ qt-resource-rebuilder.so  ← 拡張機能を読み込む部品
+   └─ exthome/qt-resource-rebuilder/
+      ├─ hashtab                   ← 名前の対応表（OS 更新のたびに作り直し）
+      └─ *.qmd                     ← rm-tweaks の拡張機能を置く場所</pre></div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="/#disclaimer">免責事項</a>）。</p>
+  <p>reMarkable は reMarkable AS の商標です。rm-tweaks は reMarkable 社とは関係のない非公式プロジェクトです。</p>
+  <p><a href="/">トップ</a> ・ <a href="/setup/">共通の手順の版の一覧</a> ・ <a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/setup/3.29/" lang="en">English</a></p>
+</div></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

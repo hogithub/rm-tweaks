@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup (OS 3.29) — rm-tweaks</title>
+<meta name="description" content="Install XOVI for rm-tweaks on reMarkable OS 3.29, start it after a reboot, handle OS updates, and uninstall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/en/">rm-tweaks</a>
+  <nav><a href="/en/#tweaks">Tweaks</a><a href="/en/setup/" aria-current="page">Setup</a><a href="/en/#disclaimer">Disclaimer</a><a href="{{REPO_URL}}">GitHub</a><a href="/setup/3.29/" lang="ja">日本語</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <h1>Setup (OS 3.29): prepare the foundation the tweaks run on</h1>
+  <p>rm-tweaks runs on XOVI and qt-resource-rebuilder. This page is <b>for tablets running OS 3.29</b>. On another version, open your version’s page from the <a href="/en/setup/" style="color:#fff">list of versions</a>. You only need the install steps once. This page also covers what to do after a reboot, when you update the OS, and how to uninstall.</p>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>Version of this page</span></div>
+    <div><b>About 20 min</b><span>With developer mode already on</span></div>
+    <div><b>USB cable</b><span>To connect a computer</span></div>
+    <div><b>Wi-Fi</b><span>On the tablet</span></div>
+  </div>
+</div></section>
+
+<nav class="toc"><div class="scroll">
+  <a href="#tested">Tested combination</a><a href="#before">Before you start</a><a href="#install">Install XOVI</a><a href="#reboot">After a reboot</a><a href="#update">OS updates</a><a href="#trouble">Troubleshooting</a><a href="#remove">Undo and uninstall</a><a href="#layout">Where files live</a>
+</div></nav>
+
+<section class="band" id="tested"><div class="wrap">
+  <h2>Tested combination</h2>
+  <p>The steps on this page were installed and confirmed working with this combination:</p>
+  <table class="stack">
+    <thead><tr><th>Date</th><th>Device</th><th>OS</th><th>xovi</th><th>qt-resource-rebuilder</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">2026-12-05</td><td>Paper Pro Move</td><td class="nowrap">3.29.1.0</td><td class="nowrap">0.3.3-r3</td><td>xovi-extensions 19.0.1</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>No other combination has been tested.</b> Vellum (the installer used below) installs whatever version it is distributing at the time, so you may get a different version of xovi or qt-resource-rebuilder than listed above. That case has not been tested.</div>
+</div></section>
+
+<section class="band alt" id="before"><div class="wrap">
+  <div class="warnbox">
+    <h2>Read this before you start</h2>
+    <ul>
+      <li><b>Everything here is entirely at your own risk. The authors and contributors of rm-tweaks accept no liability and will not compensate you for any loss or damage arising from these instructions or files, including data loss, a damaged or unbootable device, or loss of manufacturer warranty coverage.</b> By following them, you agree to the <a href="/en/#disclaimer">disclaimer</a>.</li>
+      <li>This is not an official reMarkable feature and is not supported by reMarkable. Problems caused by developer mode are not covered by the manufacturer’s warranty.</li>
+      <li><b>Paper Pro and Paper Pro Move need developer mode, and turning it on factory-resets the device.</b> Make sure your notebooks are synced or backed up first. The reMarkable 2 allows SSH access without developer mode.</li>
+      <li><b>This page is for OS 3.29.</b> Install tweaks using their OS 3.29 pages as well.</li>
+      <li>XOVI stops when the tablet reboots, and the tablet returns to stock. This is by design, for safety.</li>
+    </ul>
+  </div>
+  <h3>What you need</h3>
+  <p>A reMarkable, a USB cable, a computer (Terminal on macOS, PowerShell on Windows 10 or later), and Wi-Fi on the tablet.</p>
+  <p class="legend">Commands marked <span class="where pc">Computer</span> run in your computer’s terminal. Commands marked <span class="where rm">Tablet</span> run after you have connected to the tablet with ssh.</p>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <h2>Install XOVI</h2>
+  <ol class="steps">
+    <li><h3>Check your OS version</h3>
+      <p>In the tablet’s settings, open the software information and check the version. <b>If it is not 3.29, do not use the steps on this page</b>; open your version’s page from the <a href="/en/setup/">list of versions</a>.</p></li>
+    <li><h3>Turn on developer mode (Paper Pro and Move only)</h3>
+      <p>Skip this if it is already on. Follow reMarkable’s official instructions (<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a> / <a href="https://developer.remarkable.com/documentation/developer-mode">developer documentation</a>). <b>Turning it on factory-resets the device.</b></p></li>
+    <li><h3>Find the SSH password and connect</h3>
+      <p>The password and IP addresses are shown in the tablet’s settings (see the <a href="https://remarkable.guide/guide/access/ssh.html">remarkable.guide SSH page</a> for where). With the USB cable connected, run:</p>
+      <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div>
+      <p>The first time, type <code>yes</code> to continue connecting. Nothing appears on screen while you type the password; that is normal.</p></li>
+    <li><h3>Install Vellum (the package manager)</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>wget --no-check-certificate -O bootstrap.sh https://github.com/vellum-dev/vellum-cli/releases/latest/download/bootstrap.sh
+echo "ae062f89dad4e3d5e6e44c1314293d966013a0d75a875e689503a5d005a61b53  bootstrap.sh" | sha256sum -c &amp;&amp; bash bootstrap.sh</pre></div>
+      <p>The second line verifies the download before installing; you should see <code>bootstrap.sh: OK</code>. <b>The checksum changes when Vellum is updated</b>, so if you see <code>FAILED</code>, use the current value from the <a href="https://github.com/vellum-dev/vellum-cli#installation">official Vellum README</a>.</p></li>
+    <li><h3>Switch to bash</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>exec bash --login</pre></div>
+      <p>The shell you get right after logging in does not know where Vellum is. Skipping this step gives <code>vellum: command not found</code>.</p></li>
+    <li><h3>Install XOVI and qt-resource-rebuilder</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>vellum add xovi
+vellum add qt-resource-rebuilder
+ls ~/xovi</pre></div>
+      <p>The <code>xovi</code> package contains only the core. Adding <code>qt-resource-rebuilder</code> brings in <code>start</code>, <code>stock</code>, <code>rebuild_hashtable</code>, <code>extensions.d</code> and <code>exthome</code>.</p></li>
+    <li><h3>Build the hashtable</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/rebuild_hashtable</pre></div>
+      <p>Press Enter at <code>Please press enter to continue:</code>. If a lock screen appears, enter your passcode <b>on the tablet</b>. It takes about two minutes and the interface restarts twice. It is finished when you see <code>Hashtable rebuilt.</code></p></li>
+  </ol>
+  <div class="note"><b>Next:</b> go to the <b>OS 3.29 page</b> of the <a href="/en/#tweaks">tweak you want</a>, place its file, and start XOVI.</div>
+</div></section>
+
+<section class="band alt" id="reboot"><div class="wrap">
+  <h2>After a reboot</h2>
+  <p>A reboot stops XOVI, so all tweaks stop working. Nothing is broken. Connect over USB and run:</p>
+  <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/start</pre></div>
+  <div class="note"><b>To start XOVI without a computer:</b> <a href="https://github.com/rmitchellscott/xovi-tripletap">tripletap</a> starts XOVI when you press the power button three times. Install it with <code>vellum add tripletap</code> after <code>exec bash --login</code>, and see its README for usage. It has not been tested by rm-tweaks.</div>
+  <div class="note warn"><b>Don’t:</b> edit the systemd files to start XOVI automatically at boot. This can cause a boot loop that requires manual recovery.</div>
+</div></section>
+
+<section class="band" id="update"><div class="wrap">
+  <h2>OS updates</h2>
+  <p>Every OS update requires rebuilding the hashtable. Tweaks are built for specific OS versions and may stop working on a new one. <b>Before updating, check that the new version is listed in the <a href="/en/setup/">Setup versions</a> and under <a href="/en/#status">Compatibility</a>.</b> If it is, follow that version’s pages after updating. Unless you need the update right away, consider turning off automatic updates in the tablet’s settings.</p>
+  <ol class="steps">
+    <li><h3>Before updating, check what Vellum installed</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>exec bash --login
+vellum check-os NEW_VERSION_NUMBER</pre></div></li>
+    <li><h3>After updating, sync Vellum</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>exec bash --login
+vellum upgrade</pre></div>
+      <p>If Vellum asks you to run <code>vellum reenable</code>, run that too.</p></li>
+    <li><h3>Replace tweak files for the new OS</h3>
+      <p>For tweaks that have a version for the new OS, place the new file using that version’s page. For tweaks that don’t, <a href="#remove">remove them</a> for now.</p></li>
+    <li><h3>Rebuild the hashtable and start XOVI</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/rebuild_hashtable
+xovi/start</pre></div></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="trouble"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <table class="stack">
+    <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>vellum: command not found</code></td><td>Not running bash</td><td>Run <code>exec bash --login</code> and try again, or use the full path <code>/home/root/.vellum/bin/vellum</code>.</td></tr>
+      <tr><td><code>xovi/rebuild_hashtable</code> is missing</td><td>Only the XOVI core is installed</td><td>Run <code>vellum add qt-resource-rebuilder</code>.</td></tr>
+      <tr><td>Tweaks stopped working</td><td>A reboot stopped XOVI</td><td>See <a href="#reboot">After a reboot</a>.</td></tr>
+      <tr><td>Still not working after <code>xovi/start</code></td><td>The file is missing or failed to load</td><td>Check that <code>hashtab</code> and the tweak file are listed by <code>ls ~/xovi/exthome/qt-resource-rebuilder/</code>, then check the log below.</td></tr>
+      <tr><td>The interface won’t start or looks wrong</td><td>Wrong OS version, or two extensions conflict</td><td>Reboot the tablet to return to stock, then remove the tweak that caused it.</td></tr>
+    </tbody>
+  </table>
+  <h3>Check the load log</h3>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>journalctl -u xochitl -n 300 --no-pager | grep -i -E "qt-resource|qmldiff"</pre></div>
+</div></section>
+
+<section class="band" id="remove"><div class="wrap">
+  <h2>Undo and uninstall</h2>
+  <h3>Return to stock temporarily</h3>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/stock</pre></div>
+  <p>A reboot does the same.</p>
+  <h3>Remove one tweak</h3>
+  <p>Use the “Remove” steps on that tweak’s page: delete its file and restart the interface.</p>
+  <h3>Remove XOVI and Vellum entirely</h3>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>exec bash --login
+vellum self uninstall --all</pre></div>
+  <p>Everything installed with Vellum is removed. If tweak files you placed by hand remain, check <code>~/xovi</code>.</p>
+</div></section>
+
+<section class="band alt" id="layout"><div class="wrap">
+  <h2>Where files live on the tablet</h2>
+  <div class="cmd"><pre>/home/root/
+├─ .vellum/bin/vellum              ← Vellum (found by name only in bash)
+└─ xovi/
+   ├─ xovi.so                      ← XOVI core
+   ├─ start / stock                ← start / return to stock
+   ├─ rebuild_hashtable            ← builds the hashtable
+   ├─ extensions.d/
+   │  └─ qt-resource-rebuilder.so  ← loads the tweak files
+   └─ exthome/qt-resource-rebuilder/
+      ├─ hashtab                   ← name table (rebuild after every OS update)
+      └─ *.qmd                     ← rm-tweaks files go here</pre></div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks is provided without warranty. No compensation for any loss or damage (see the <a href="/en/#disclaimer">disclaimer</a>).</p>
+  <p>reMarkable is a trademark of reMarkable AS. rm-tweaks is an unofficial project, not affiliated with reMarkable.</p>
+  <p><a href="/en/">Home</a> · <a href="/en/setup/">Setup versions</a> · <a href="{{REPO_URL}}">GitHub</a> · <a href="/setup/3.29/" lang="ja">日本語</a></p>
+</div></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

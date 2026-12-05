@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hide the Back to page bar (OS 3.29) — rm-tweaks</title>
+<meta name="description" content="A XOVI tweak for reMarkable OS 3.29 that hides the “Back to page N” bar shown after following a PDF link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/en/">rm-tweaks</a>
+  <nav><a href="/en/#tweaks">Tweaks</a><a href="/en/setup/">Setup</a><a href="/en/#disclaimer">Disclaimer</a><a href="{{REPO_URL}}">GitHub</a><a href="/hide-back-to-page-bar/3.29/" lang="ja">日本語</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h1>Hide the Back to page bar (OS 3.29)</h1>
+      <p>When you follow a link in a PDF, reMarkable shows a “Back to page N” bar at the bottom of the screen. This tweak stops that bar from appearing, which keeps the screen clean in link-heavy PDFs such as notebooks with an index page.</p>
+      <p>This page is <b>for tablets running OS 3.29</b>. On another version, open your version’s page from the <a href="/en/hide-back-to-page-bar/" style="color:#fff">list of versions</a>.</p>
+    </div>
+    <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
+      <rect x="24" y="16" width="204" height="300" rx="16" fill="#0b3d27" opacity=".35"/>
+      <rect x="18" y="10" width="204" height="300" rx="16" fill="#f7f8f6" stroke="#0b0b10" stroke-width="3"/>
+      <rect x="34" y="28" width="172" height="264" rx="4" fill="#fff"/>
+      <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/><line x1="48" y1="174" x2="192" y2="174"/><line x1="48" y1="200" x2="192" y2="200"/></g>
+      <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="52" y="134" width="58" height="10" rx="2" fill="#00a862" opacity=".25"/>
+      <path d="M56 140h48" stroke="#007a47" stroke-width="2" stroke-dasharray="3 3"/>
+      <rect x="44" y="236" width="152" height="38" rx="6" fill="#0b0b10" opacity=".18"/>
+      <text x="120" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#0b0b10" opacity=".45">Back to page 3</text>
+      <line x1="40" y1="282" x2="200" y2="228" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+      <line x1="40" y1="228" x2="200" y2="282" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+    </svg></div>
+  </div>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>Version of this page</span></div>
+    <div><b>Paper Pro Move</b><span>Tested on 3.29.1.0</span></div>
+    <div><b>One file</b><span>hideBackToPageBar.qmd</span></div>
+    <div><b>GPL-3.0</b><span>License</span></div>
+  </div>
+</div></section>
+
+<nav class="toc"><div class="scroll">
+  <a href="#tested">Tested combination</a><a href="#before">Before you start</a><a href="#install">Install</a><a href="#remove">Remove</a><a href="#trouble">Troubleshooting</a><a href="#file">The file</a>
+</div></nav>
+
+<section class="band" id="tested"><div class="wrap">
+  <h2>Tested combination</h2>
+  <p>The file and steps on this page were installed and confirmed to hide the bar with this combination:</p>
+  <table class="stack">
+    <thead><tr><th>Date</th><th>Device</th><th>OS</th><th>xovi</th><th>qt-resource-rebuilder</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">2026-12-05</td><td>Paper Pro Move</td><td class="nowrap">3.29.1.0</td><td class="nowrap">0.3.3-r3</td><td>xovi-extensions 19.0.1</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>No other combination has been tested.</b> It may work on a Paper Pro or reMarkable 2 running 3.29, or on other 3.29 releases, but this has not been confirmed.</div>
+</div></section>
+
+<section class="band alt" id="before"><div class="wrap">
+  <div class="warnbox">
+    <h2>Before you start</h2>
+    <ul>
+      <li><b>Entirely at your own risk. The authors and contributors of rm-tweaks accept no liability and will not compensate you for any loss or damage.</b> By following these steps, you agree to the <a href="/en/#disclaimer">disclaimer</a>.</li>
+      <li><b>OS 3.29 only.</b> Do not use it on other versions. For other versions, see the <a href="/en/hide-back-to-page-bar/">list of versions</a>.</li>
+      <li>Install XOVI first, following <a href="/en/setup/3.29/">Setup (OS 3.29)</a>.</li>
+      <li>Not compatible with <code>hide-hyperlink-back-button</code>, which modifies the same function. If it is installed, remove it with <code>vellum del hide-hyperlink-back-button</code>.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><h3>Connect to the tablet</h3>
+      <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div></li>
+    <li><h3>Create the tweak file</h3>
+      <p>Copy the whole block below and paste it into the tablet session. At the end you should see <code>hashtab</code> and <code>hideBackToPageBar.qmd</code> listed.</p>
+      <div class="cmd"><span class="where rm">Tablet</span><pre data-qmd-src="/extensions/hide-back-to-page-bar/3.29/hideBackToPageBar.qmd" data-mode="heredoc" data-dir="/home/root/xovi/exthome/qt-resource-rebuilder"></pre></div>
+      <p class="legend">Prefer a file? <a href="/downloads/hide-back-to-page-bar-3.29.zip">Download the zip</a> (.qmd, LICENSE, README) and copy it with <code>scp hideBackToPageBar.qmd root@10.11.99.1:/home/root/xovi/exthome/qt-resource-rebuilder/</code>.</p></li>
+    <li><h3>Start XOVI and check</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/start</pre></div>
+      <p>The interface restarts. Open a PDF with links and tap one. <b>If no bar appears at the bottom, it worked.</b></p></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="remove"><div class="wrap">
+  <h2>Remove</h2>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>rm /home/root/xovi/exthome/qt-resource-rebuilder/hideBackToPageBar.qmd
+systemctl restart xochitl</pre></div>
+  <p>Rebooting the tablet also returns it to stock temporarily.</p>
+</div></section>
+
+<section class="band" id="trouble"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <table class="stack">
+    <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>The bar is back</td><td>A reboot stopped XOVI. Run <code>xovi/start</code> as described in <a href="/en/setup/3.29/#reboot">After a reboot</a>.</td></tr>
+      <tr><td>The bar still appears after <code>xovi/start</code></td><td>Check that the file is listed by <code>ls ~/xovi/exthome/qt-resource-rebuilder/</code>, then check the log below.</td></tr>
+      <tr><td>The interface looks wrong</td><td>Reboot to return to stock, then delete the file using <a href="#remove">Remove</a>. Check your OS version and for conflicting extensions.</td></tr>
+    </tbody>
+  </table>
+  <h3>Check the log</h3>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>journalctl -u xochitl -n 300 --no-pager | grep -i -E "qt-resource|qmldiff|hideBack"</pre></div>
+</div></section>
+
+<section class="band alt" id="file"><div class="wrap">
+  <h2>The file</h2>
+  <p>It lives in <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code>. It replaces the function that shows the “Back to page” bar with one that does nothing. The numbers are hashed names of interface components; the file contains no reMarkable code.</p>
+  <div class="cmd"><pre data-qmd-src="/extensions/hide-back-to-page-bar/3.29/hideBackToPageBar.qmd"></pre></div>
+  <p><a href="/extensions/hide-back-to-page-bar/3.29/hideBackToPageBar.qmd">Raw file</a> · <a href="/downloads/hide-back-to-page-bar-3.29.zip">Download zip</a></p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks is provided without warranty. No compensation for any loss or damage (see the <a href="/en/#disclaimer">disclaimer</a>).</p>
+  <p>reMarkable is a trademark of reMarkable AS. rm-tweaks is an unofficial project, not affiliated with reMarkable. Credit for the work this tweak is based on is given at the top of its file.</p>
+  <p><a href="/en/">Home</a> · <a href="/en/hide-back-to-page-bar/">Versions of this tweak</a> · <a href="{{REPO_URL}}">GitHub</a> · <a href="/hide-back-to-page-bar/3.29/" lang="ja">日本語</a></p>
+</div></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

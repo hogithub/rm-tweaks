@@ -1,0 +1,24 @@
+; hideBackToPageBar.qmd — rm-tweaks, for reMarkable OS 3.29
+; Suppresses the "Back to page N" bar shown after following a PDF hyperlink.
+;
+; Copyright (C) 2026 Alessio Faraci (original 3.27/3.28 version,
+;   https://github.com/alefaraci/xovi-qmd-extensions)
+; Copyright (C) 2026 Hiroshi (rm-tweaks: 3.29 version)
+; SPDX-License-Identifier: GPL-3.0-only
+;
+; Changes from the original 3.28 version:
+;   - The replacement function uses plain parameter names instead of a hashed
+;     name that could not be confirmed on 3.29. The function body is empty, so
+;     the names have no effect.
+;   - Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
+;
+; Requires: XOVI + qt-resource-rebuilder (https://github.com/asivery/rm-xovi-extensions)
+; Conflicts: hide-hyperlink-back-button (modifies the same function)
+
+AFFECT [[1224665461898798997]]
+    TRAVERSE [[8397993708429497603]]#[[6504254477]] > [[5728643844066569666]]#[[254547437090201330]]
+        REPLACE [[18195120765075523889]] WITH {
+            ~&18195120765075523889&~: (linkedPage, currPage) => {}
+        }
+    END TRAVERSE
+END AFFECT

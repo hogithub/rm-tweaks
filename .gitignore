@@ -1,0 +1,4 @@
+site/
+.DS_Store
+_to_delete/
+.playwright-mcp/

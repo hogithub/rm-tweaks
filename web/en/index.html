@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rm-tweaks — small mods for reMarkable tablets</title>
+<meta name="description" content="Small XOVI mods that adjust reMarkable tablets to the way you work. Unofficial and provided without warranty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="./">rm-tweaks</a>
+  <nav><a href="#tweaks">Tweaks</a><a href="/en/setup/">Setup</a><a href="#disclaimer">Disclaimer</a><a href="{{REPO_URL}}">GitHub</a><a href="../" lang="ja">日本語</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h1>Small mods that fit your reMarkable to the way you work</h1>
+      <p>rm-tweaks is a collection of small extensions that adjust how the reMarkable tablet looks and behaves. They run on <a href="https://github.com/asivery/xovi" style="color:#fff">XOVI</a>, and a reboot always returns the tablet to stock.</p>
+      <p><a class="btn" href="/en/setup/" style="background:#fff;color:#00653b;margin-top:10px">New here? Start with Setup</a></p>
+    </div>
+    <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
+      <rect x="24" y="16" width="204" height="300" rx="16" fill="#0b3d27" opacity=".35"/>
+      <rect x="18" y="10" width="204" height="300" rx="16" fill="#f7f8f6" stroke="#0b0b10" stroke-width="3"/>
+      <rect x="34" y="28" width="172" height="264" rx="4" fill="#fff"/>
+      <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/><line x1="48" y1="174" x2="192" y2="174"/><line x1="48" y1="200" x2="192" y2="200"/></g>
+      <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="128" y="150" width="62" height="40" rx="3" fill="#ffe98a" transform="rotate(-6 159 170)"/>
+      <path d="M138 166h40M138 176h28" stroke="#8a7a2a" stroke-width="2" stroke-linecap="round" transform="rotate(-6 159 170)"/>
+      <rect x="44" y="236" width="152" height="38" rx="6" fill="#0b0b10" opacity=".18"/>
+      <text x="120" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#0b0b10" opacity=".45">Back to page 3</text>
+      <line x1="40" y1="282" x2="200" y2="228" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+      <line x1="40" y1="228" x2="200" y2="282" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+    </svg></div>
+  </div>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>Current target version</span></div>
+    <div><b>1 tweak</b><span>Published so far</span></div>
+    <div><b>Paper Pro Move</b><span>Tested device</span></div>
+    <div><b>MIT</b><span>License (some files GPL-3.0)</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="tweaks"><div class="wrap">
+  <h2>Tweaks</h2>
+  <div class="cards">
+    <a class="card" href="/en/hide-back-to-page-bar/">
+      <b>Hide the Back to page bar</b>
+      <span>Stops the “Back to page N” bar from appearing at the bottom of the screen after you follow a link in a PDF.</span>
+      <div class="tags"><span class="tag">OS 3.29</span><span class="tag">PDF</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="band alt" id="start"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Read the warnings and the disclaimer</h3><p>Use rm-tweaks only if you agree to the <a href="#disclaimer">disclaimer</a> on this page.</p></li>
+    <li><h3>Install XOVI (once)</h3><p>Open the page for your tablet’s OS version from <a href="/en/setup/">Setup</a> and follow it to prepare the foundation the tweaks run on. It takes about 20 minutes.</p></li>
+    <li><h3>Add the tweaks you want</h3><p>Each tweak’s page for the same OS version shows how to place its single file on the tablet.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="status"><div class="wrap">
+  <h2>Compatibility</h2>
+  <p>Only tested combinations are listed. Do not use a tweak on an OS version that is not listed here.</p>
+  <table class="stack">
+    <thead><tr><th>Tweak</th><th>OS</th><th>Tested on</th><th>Date</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/en/hide-back-to-page-bar/3.29/">Hide the Back to page bar</a></td><td class="nowrap">3.29.1.0</td><td>Paper Pro Move</td><td class="nowrap">2026-12-05</td></tr>
+    </tbody>
+  </table>
+  <p class="legend">Support for future OS versions and answers to questions are not guaranteed.</p>
+</div></section>
+
+<section class="band alt" id="disclaimer"><div class="wrap">
+  <h2>Disclaimer</h2>
+  <ol>
+    <li>The rm-tweaks pages, instructions and files (the “Materials”) are provided <b>“as is”, without warranty of any kind</b>, express or implied, including any warranty of accuracy, completeness, operation, or fitness for a particular purpose.</li>
+    <li><b>The authors and contributors of rm-tweaks accept no liability, and will provide no compensation, for any direct or indirect loss or damage arising from the use of the Materials</b> — including enabling developer mode, installing third-party software such as XOVI or Vellum, or updating the OS — including data loss, a damaged or unbootable device, or loss of manufacturer warranty coverage.</li>
+    <li>rm-tweaks is an unofficial project and is not affiliated with, endorsed by, or supported by reMarkable.</li>
+    <li>Third-party software used in these steps (XOVI, qt-resource-rebuilder, Vellum and others) is subject to its own authors’ licenses and terms.</li>
+    <li>Each distributed file is licensed under the license stated in it (MIT or GNU GPL v3.0) and is subject to that license’s disclaimer of warranty and limitation of liability.</li>
+    <li><b>By following these steps, you agree to this disclaimer.</b> If you do not agree, do not use the Materials.</li>
+    <li>The Materials may change without notice.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="report"><div class="wrap">
+  <h2>Found a problem?</h2>
+  <p>Open an issue on <a href="{{REPO_URL}}/issues">GitHub</a> with your device model, OS version, what happened, and the log (see “Troubleshooting” on each page). Not every report can be addressed.</p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks is provided without warranty. No compensation for any loss or damage (see the <a href="#disclaimer">disclaimer</a>).</p>
+  <p>reMarkable is a trademark of reMarkable AS. rm-tweaks is an unofficial project, not affiliated with reMarkable. It runs on XOVI and qt-resource-rebuilder by asivery. Credits for works that individual tweaks are based on are given in each file.</p>
+  <p><a href="{{REPO_URL}}">GitHub</a> · <a href="../" lang="ja">日本語</a></p>
+</div></footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
