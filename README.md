@@ -8,7 +8,7 @@ reMarkable タブレットを、自分の使い方に合わせて少しだけ改
 rm-tweaks is a collection of [XOVI](https://github.com/asivery/xovi) extensions
 (`.qmd` files for qt-resource-rebuilder). A reboot always returns the tablet to stock.
 
-**Website / 解説ページ:** see `web/` (published with Cloudflare Pages).
+**Website / 解説ページ:** https://rm-tweaks.com/ (English: https://rm-tweaks.com/en/)
 
 > **Unofficial and provided without warranty. Use entirely at your own risk.**
 > 非公式・無保証です。すべて自己責任で使用してください。
