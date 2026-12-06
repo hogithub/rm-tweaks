@@ -19,7 +19,7 @@ rm-tweaks is a collection of [XOVI](https://github.com/asivery/xovi) extensions
 | Tweak | What it does | OS | Tested on |
 |---|---|---|---|
 | [hide-back-to-page-bar](extensions/hide-back-to-page-bar/) | Hides the "Back to page N" bar shown after following a PDF link | 3.29 | Paper Pro Move 3.29.1.0 |
-| [swipe-back-to-page](extensions/swipe-back-to-page/) | Hides that bar, and shows "Back to page N" above the page slider when you swipe up from the bottom, in PDFs and standard notebooks (use either this or hide-back-to-page-bar) | 3.29 | Paper Pro Move 3.29.1.0 |
+| [swipe-back-to-page](extensions/swipe-back-to-page/) | Hides that bar, and shows "Back to page N" above the page slider when you swipe up from the bottom, together with a Page overview button, in PDFs and standard notebooks (use either this or hide-back-to-page-bar) | 3.29 | Paper Pro Move 3.29.1.0 |
 
 ## PDF templates
 

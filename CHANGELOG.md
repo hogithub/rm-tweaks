@@ -4,6 +4,11 @@ Newest first. One entry per change to a tweak or to supported OS versions.
 
 ## 2026-12-06
 
+- **swipe-back-to-page**: adds a "Page overview" button (the same icon as in
+  the "..." menu) above the page slider, every time you swipe up: just left of
+  "Back to page", or at the right end when there is no return page. It opens
+  the page overview and closes the slider.
+  Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
 - **swipe-back-to-page**: first release for OS 3.29. Hides the "Back to page N"
   bar after following a PDF link, and shows a "Back to page N" button above the
   page slider when you swipe up from the bottom, in PDFs and in standard

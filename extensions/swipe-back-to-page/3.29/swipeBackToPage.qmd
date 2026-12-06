@@ -2,6 +2,10 @@
 ; Hides the "Back to page N" bar after following a PDF link. Instead, while the
 ; page slider is open (swipe up from the bottom), a "Back to page N" button is
 ; shown just above the slider.
+; While the slider is open, a "Page overview" button (the menu's icon) is also
+; shown just left of "Back to page" (at the right end when "Back to page" is not
+; shown). It opens the page overview (the same view as the "..." menu >
+; "Page overview") and closes the slider.
 ;
 ; The return page is the page you were on just before the last page change,
 ; however the page changed (link, page turn, "Back to page"):
@@ -21,7 +25,8 @@
 ;
 ; Changes from the original works: a new extension combining the bar hiding of
 ; hideBackToPageBar.qmd with a "Back to page" button shown with the page slider
-; (rm-tweaks, 2026-12-06). Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
+; (rm-tweaks, 2026-12-06), and a "Page overview" button (rm-tweaks, 2026-12-06).
+; Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
 ;
 ; Requires: XOVI + qt-resource-rebuilder (https://github.com/asivery/rm-xovi-extensions)
 ; Conflicts: hide-back-to-page-bar, hide-hyperlink-back-button (modify the same function)
@@ -91,6 +96,22 @@ AFFECT [[1224665461898798997]]
                     if (idx < 0) return;
                     sceneView.openPage(idx, DocumentView.ScrollPosition.SaveAndRestore);
                     rmtSwipeBack.restartAutoHide();
+                }
+
+                // Page overview: root.openOverview() opens the same view as the
+                // "..." menu > "Page overview" (checked on 3.29.1.0: a function
+                // on root, no arguments). The slider is not closed by it, so our
+                // buttons would stay on top of the overview; close the slider
+                // the same way its own 4 s timer does (emit the timer's
+                // triggered signal).
+                property bool canOpenOverview: {
+                    return typeof root.openOverview === "function";
+                }
+                function openOverview() {
+                    if (!rmtSwipeBack.canOpenOverview) return;
+                    root.openOverview();
+                    var t = rmtSwipeBack.hideTimer();
+                    if (t) t.triggered();
                 }
 
                 // The slider hides itself with its own 4 s timer, which it starts
@@ -186,7 +207,7 @@ AFFECT [[1224665461898798997]]
         }
     END TRAVERSE
 
-    ; 3) The button above the page slider.
+    ; 3) The buttons above the page slider.
     TRAVERSE [[8397993708429497603]]#[[6504254477]] > [[6502786168]]#[[15549782143769420265]]
         LOCATE AFTER ALL
         INSERT {
@@ -212,6 +233,39 @@ AFFECT [[1224665461898798997]]
                 MouseArea {
                     anchors.fill: parent
                     onClicked: () => rmtSwipeBack.goBack()
+                }
+            }
+            // Page overview button: the menu's icon (qrc:/ark/icons/page_overview,
+            // loads on 3.29.1.0) on white with a black frame, right next to the
+            // left of "Back to page", or at the right end when that is hidden.
+            Rectangle {
+                id: rmtOverviewButton
+                visible: pageSlider.visible && rmtSwipeBack.canOpenOverview
+                anchors.bottom: pageSlider.top
+                anchors.bottomMargin: 12
+                anchors.right: {
+                    return rmtSwipeBackBar.visible ? rmtSwipeBackBar.left : pageSlider.right;
+                }
+                anchors.rightMargin: {
+                    return rmtSwipeBackBar.visible ? 12 : 40;
+                }
+                height: 74
+                width: 74
+                z: 100000
+                radius: 12
+                color: "white"
+                border.color: "black"
+                border.width: 3
+                Image {
+                    anchors.centerIn: parent
+                    width: 44
+                    height: 44
+                    fillMode: Image.PreserveAspectFit
+                    source: "qrc:/ark/icons/page_overview"
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: () => rmtSwipeBack.openOverview()
                 }
             }
         }
