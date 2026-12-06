@@ -13,6 +13,8 @@
   <extension> (listed in extensions/<extension>/conflicts.json), if present.
   The lists must name each other both ways, and the version pages of an
   extension with conflicts must contain the placeholder; otherwise the build stops.
+- Adds THEME_HEAD just before </head> of every page, so a light/dark choice saved
+  by the button in assets/site.js applies before the page is drawn (no flash).
 
 Standard library only. Used as the Cloudflare Pages build command:
     python3 tools/build.py      (build output directory: site)
@@ -44,6 +46,11 @@ def license_of(qmd: Path) -> str:
 # Where qt-resource-rebuilder reads .qmd files on the tablet.
 QRR_DIR = "/home/root/xovi/exthome/qt-resource-rebuilder"
 CONFLICTS_PLACEHOLDER = re.compile(r"\{\{REMOVE_CONFLICTS:([a-z0-9-]+)\}\}")
+# Light/dark choice saved by the button in assets/site.js (same key there).
+# With no saved choice, the page follows the device setting (style.css).
+THEME_HEAD = ("<script>try{var t=localStorage.getItem('rm-tweaks-theme');"
+              "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}"
+              "catch(e){}</script>\n")
 
 
 def extension_names() -> list:
@@ -113,6 +120,9 @@ def main() -> int:
         text = text.replace("{{REPO_URL}}", repo_url)
         text = CONFLICTS_PLACEHOLDER.sub(
             lambda m: html.escape(remove_conflicts_command(m.group(1))), text)
+        if "</head>" not in text:
+            raise SystemExit(f"{page.relative_to(OUT)}: no </head> to add the theme script to")
+        text = text.replace("</head>", THEME_HEAD + "</head>", 1)
         page.write_text(text, encoding="utf-8")
 
     downloads = OUT / "downloads"

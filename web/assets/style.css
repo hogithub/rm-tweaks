@@ -2,9 +2,13 @@
    VOICE: calm installation manual for strangers: warnings first, then steps
    IDEA: the quick-reference pages of a device manual
    PICTURE: a tablet page with the unwanted UI struck out
-   COLOUR and TYPE: white / ink / signal green; Space Grotesk + Inter / Noto Sans JP
+   COLOUR and TYPE: paper white / beige / warm ink (the calm "paper and ink" mood of
+   reMarkable's own site, 2026-12-06), but NOT its blue buttons or its fonts, so the
+   site never looks official; Space Grotesk + Inter / Noto Sans JP
    LAYOUT: full-width hero band, warning panel, one-column numbered steps */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--sub:light-dark(#4a5250,#a7b8b0);--line:light-dark(#dfe6e2,#1f3a2c);--mist:light-dark(#eafaf2,#0d2419);--g:#00a862;--gd:light-dark(#007a47,#3fd690);--code:light-dark(#f3f6f4,#0f1f17);--warn:light-dark(#b3261e,#ff8a80);--warnbg:light-dark(#fdecea,#2a1210);--pcbg:light-dark(#e8eefc,#1b2a4f);--pcfg:light-dark(#1c3f94,#bcd0ff);--rmbg:light-dark(#e3f7ec,#0f3a25);--rmfg:light-dark(#00653b,#9ff0c6)}
+/* --g: the dark band (top bar, hero). --btn / --btnfg: buttons and step numbers.
+   --gd: links. Focus outlines use --ink so they show in both light and dark. */
+:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#1a1816);--ink:light-dark(#211e1c,#f3efe7);--sub:light-dark(#584f4b,#bdb5a8);--line:light-dark(#e0dace,#3a3531);--mist:light-dark(#f3efe7,#24211f);--g:light-dark(#211e1c,#2c2826);--gd:light-dark(#211e1c,#f3efe7);--btn:light-dark(#211e1c,#f3efe7);--btnfg:light-dark(#fcfbf8,#211e1c);--code:light-dark(#f3efe7,#24211f);--warn:light-dark(#b3261e,#ff8a80);--warnbg:light-dark(#fbeae6,#2e1815);--pcbg:light-dark(#e6e9ee,#262b33);--pcfg:light-dark(#2f3a4a,#c9d3e2);--rmbg:light-dark(#ede8de,#34302c);--rmfg:light-dark(#373330,#e0dace)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
@@ -19,13 +23,19 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 /* top bar */
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px max(5vw,16px);background:var(--g);color:#fff;font-size:14px}
 .bar a{color:#fff;text-decoration:none;font-weight:600}.bar .brand{font:600 18px "Space Grotesk",sans-serif}
-.bar nav{display:flex;flex-wrap:wrap;gap:4px 16px}.bar a:hover,.bar a:focus-visible{text-decoration:underline}
+.bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.bar a:hover,.bar a:focus-visible{text-decoration:underline}
+/* light/dark button, added by assets/site.js */
+.bar .theme{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+.bar .theme:hover{background:rgba(255,255,255,.12)}.bar .theme:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bar nav{margin-inline-start:auto}
+/* phones: logo and button on the first row, the links on their own row below */
+@media(max-width:720px){.bar .theme{order:1;margin-inline-start:auto}.bar nav{order:2;flex-basis:100%;margin-inline-start:0}}
 
 /* hero */
 .hero{background:var(--g);color:#fff;padding-top:clamp(16px,2vw,32px)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(32px,5vw,48px);margin:6px 0 14px}.hero p{max-width:60ch;font-size:17px}
-.hero code{background:rgba(0,0,0,.15);padding:1px 5px;border-radius:4px}
+.hero code{background:rgba(255,255,255,.14);padding:1px 5px;border-radius:4px}
 .pic svg{width:100%;height:auto;display:block;max-width:300px;margin:0 auto}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:rgba(255,255,255,.35);margin-top:28px;border:1px solid rgba(255,255,255,.35)}
 .kv div{background:var(--g);padding:14px 16px}.kv b{display:block;font:600 19px/1.3 "Space Grotesk","Noto Sans JP",sans-serif}.kv span{font-size:13px;opacity:.92}
@@ -36,13 +46,13 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .toc .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);white-space:nowrap}
 .toc a:first-child{margin-inline-start:auto}.toc a:last-child{margin-inline-end:auto}
 .toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:6px}
-.toc a:hover,.toc a:focus-visible{background:var(--mist);outline:2px solid var(--g)}
+.toc a:hover,.toc a:focus-visible{background:var(--mist);outline:2px solid var(--ink)}
 @media(max-width:900px){.toc{position:static}}
 
 /* tweak cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
 .card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
-a.card:hover,a.card:focus-visible{border-color:var(--g);outline:2px solid var(--g)}
+a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:2px solid var(--ink)}
 .card b{display:block;font:600 20px/1.3 "Space Grotesk","Noto Sans JP",sans-serif;margin-bottom:6px}
 .card span{color:var(--sub);font-size:15px;display:block}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -52,7 +62,7 @@ a.card:hover,a.card:focus-visible{border-color:var(--g);outline:2px solid var(--
 /* warnings and notes */
 .warnbox{border:2px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:18px 20px}
 .warnbox h2{color:var(--warn);font-size:22px}.warnbox ul{margin:8px 0 0;padding-left:1.2em}.warnbox li{margin:6px 0}
-.note{border-left:4px solid var(--g);background:var(--mist);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.note{border-left:4px solid var(--ink);background:var(--mist);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
 .alt .note{background:var(--bg)}
 .note.warn{border-color:var(--warn);background:var(--warnbg)}
 .legend{color:var(--sub);font-size:14px}
@@ -63,12 +73,12 @@ a.card:hover,a.card:focus-visible{border-color:var(--g);outline:2px solid var(--
 .where{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:6px}
 .where.pc{background:var(--pcbg);color:var(--pcfg)}.where.rm{background:var(--rmbg);color:var(--rmfg)}
 .copy{position:absolute;right:8px;bottom:8px;min-height:36px;min-width:76px;font:600 13px Inter,"Noto Sans JP",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
-.copy:focus-visible{outline:2px solid var(--g)}
+.copy:focus-visible{outline:2px solid var(--ink)}
 
 /* steps */
 ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
 ol.steps>li{counter-increment:s;position:relative;padding:0 0 8px 52px;border-left:2px solid var(--line);margin-left:16px}
-ol.steps>li::before{content:counter(s);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;font:600 15px/32px "Space Grotesk",sans-serif;text-align:center}
+ol.steps>li::before{content:counter(s);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;background:var(--btn);color:var(--btnfg);font:600 15px/32px "Space Grotesk",sans-serif;text-align:center}
 ol.steps>li>h3{margin-top:0;padding-top:3px}
 
 /* tables */
@@ -79,7 +89,7 @@ th{font-size:13px;color:var(--sub);font-weight:600}td:first-child{font-weight:60
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--sub);font-weight:400;font-size:13px}.stack td:empty{display:none}}
 
 /* buttons, footer */
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--btn);color:var(--btnfg);font-weight:600;text-decoration:none}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .foot{border-top:1px solid var(--line);color:var(--sub);font-size:14px}
 .foot a{color:var(--sub)}
