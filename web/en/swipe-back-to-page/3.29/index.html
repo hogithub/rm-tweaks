@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swipe for Back to page (OS 3.29) — rm-tweaks</title>
+<meta name="description" content="A XOVI tweak for reMarkable OS 3.29 that hides the “Back to page N” bar shown after following a PDF link, and shows “Back to page” above the page slider only when you swipe up from the bottom. Works in PDFs and in standard notebooks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" hreflang="ja" href="https://rm-tweaks.com/ja/swipe-back-to-page/3.29/">
+<link rel="alternate" hreflang="en" href="https://rm-tweaks.com/en/swipe-back-to-page/3.29/">
+<link rel="alternate" hreflang="x-default" href="https://rm-tweaks.com/en/swipe-back-to-page/3.29/">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/en/">rm-tweaks</a>
+  <nav><a href="/en/#tweaks">Tweaks</a><a href="/en/setup/">Setup</a><a href="/en/#disclaimer">Disclaimer</a><a href="{{REPO_URL}}">GitHub</a><a href="/ja/swipe-back-to-page/3.29/" lang="ja">日本語</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h1>Swipe for Back to page (OS 3.29)</h1>
+      <p>When you follow a link in a PDF, reMarkable shows a “Back to page N” bar at the bottom of the screen, which gets in the way of handwriting. This tweak stops that bar from appearing. To go back, swipe up from the bottom to open the page slider: a black “Back to page N” button appears above it. This works in PDFs and in standard notebooks, once you have changed pages.</p>
+      <p>This page is <b>for tablets running OS 3.29</b>. On another version, open your version’s page from the <a href="/en/swipe-back-to-page/" style="color:#fff">list of versions</a>.</p>
+    </div>
+    <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
+      <rect x="24" y="16" width="204" height="300" rx="16" fill="#0b3d27" opacity=".35"/>
+      <rect x="18" y="10" width="204" height="300" rx="16" fill="#f7f8f6" stroke="#0b0b10" stroke-width="3"/>
+      <rect x="34" y="28" width="172" height="264" rx="4" fill="#fff"/>
+      <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/></g>
+      <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="86" y="200" width="110" height="28" rx="6" fill="#0b0b10"/>
+      <text x="141" y="219" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">Back to page 3</text>
+      <rect x="44" y="240" width="152" height="40" rx="6" fill="#f7f8f6" stroke="#0b0b10" stroke-width="2"/>
+      <line x1="56" y1="262" x2="184" y2="262" stroke="#0b0b10" stroke-width="2"/>
+      <circle cx="96" cy="262" r="7" fill="#00a862" stroke="#0b0b10" stroke-width="2"/>
+      <path d="M120 312v-22m-8 8 8-8 8 8" fill="none" stroke="#007a47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+  </div>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>Version of this page</span></div>
+    <div><b>Paper Pro Move</b><span>Tested on 3.29.1.0</span></div>
+    <div><b>One file</b><span>swipeBackToPage.qmd</span></div>
+    <div><b>GPL-3.0</b><span>License</span></div>
+  </div>
+</div></section>
+
+<nav class="toc"><div class="scroll">
+  <a href="#use">How to use</a><a href="#tested">Tested combination</a><a href="#before">Before you start</a><a href="#install">Install</a><a href="#remove">Remove</a><a href="#trouble">Troubleshooting</a><a href="#file">The file</a>
+</div></nav>
+
+<section class="band" id="use"><div class="wrap">
+  <h2>How to use</h2>
+  <ul>
+    <li>Works in PDFs and in standard notebooks.</li>
+    <li>No bar appears at the bottom when you follow a link in a PDF or turn a page.</li>
+    <li>To go back, swipe up from the bottom of the screen. The page slider opens with a black “Back to page N” button above it.</li>
+    <li>N is the page you were on before your last page change (by link, page turn, the slider, or Back to page). After dragging the slider, it is the page where the drag started.</li>
+    <li>Press “Back to page N” to go there; the button then shows the page you came from. Press again to switch between the two pages.</li>
+    <li>After a press, the slider and the button hide about 4 seconds after the last press (as after dragging the slider). Tapping outside the button also closes them.</li>
+    <li>Opening another document forgets the return page (the button does not appear until you change pages in that document).</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="tested"><div class="wrap">
+  <h2>Tested combination</h2>
+  <p>The file and steps on this page were installed and confirmed to work as described above with this combination:</p>
+  <table class="stack">
+    <thead><tr><th>Date</th><th>Device</th><th>OS</th><th>xovi</th><th>qt-resource-rebuilder</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">2026-12-06</td><td>Paper Pro Move</td><td class="nowrap">3.29.1.0</td><td class="nowrap">0.3.3-r3</td><td>xovi-extensions 19.0.1</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>No other combination has been tested.</b> It may work on a Paper Pro or reMarkable 2 running 3.29, or on other 3.29 releases, but this has not been confirmed. On a device with a different screen size, the position of the button or the movement of the slider knob may be off.</div>
+</div></section>
+
+<section class="band" id="before"><div class="wrap">
+  <div class="warnbox">
+    <h2>Before you start</h2>
+    <ul>
+      <li><b>Entirely at your own risk. The authors and contributors of rm-tweaks accept no liability and will not compensate you for any loss or damage.</b> By following these steps, you agree to the <a href="/en/#disclaimer">disclaimer</a>.</li>
+      <li><b>OS 3.29 only.</b> Do not use it on other versions. For other versions, see the <a href="/en/swipe-back-to-page/">list of versions</a>.</li>
+      <li>Install XOVI first, following <a href="/en/setup/3.29/">Setup (OS 3.29)</a>.</li>
+      <li>Not compatible with rm-tweaks’ <a href="/en/hide-back-to-page-bar/">hide-back-to-page-bar</a> (only hides the bar). If it is installed, the install steps below remove it.</li>
+      <li>Also not compatible with <code>hide-hyperlink-back-button</code>, which modifies the same function. If it is installed, remove it with <code>vellum del hide-hyperlink-back-button</code>.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="install"><div class="wrap">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><h3>Connect to the tablet</h3>
+      <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div></li>
+    <li><h3>Remove tweaks that cannot be used together</h3>
+      <p>Removes the rm-tweaks tweaks that cannot be used with this one, if installed. If none is installed, nothing happens (nothing is shown).</p>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>{{REMOVE_CONFLICTS:swipe-back-to-page}}</pre></div></li>
+    <li><h3>Create the tweak file</h3>
+      <p>Copy the whole block below and paste it into the tablet session. At the end you should see <code>hashtab</code> and <code>swipeBackToPage.qmd</code> listed.</p>
+      <div class="cmd"><span class="where rm">Tablet</span><pre data-qmd-src="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd" data-mode="heredoc" data-dir="/home/root/xovi/exthome/qt-resource-rebuilder"></pre></div>
+      <p class="legend">Prefer a file? <a href="/downloads/swipe-back-to-page-3.29.zip">Download the zip</a> (.qmd, LICENSE, README) and copy it with <code>scp swipeBackToPage.qmd root@10.11.99.1:/home/root/xovi/exthome/qt-resource-rebuilder/</code>.</p></li>
+    <li><h3>Start XOVI and check</h3>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/start</pre></div>
+      <p>The interface restarts. Open a PDF with links and tap one. Check that <b>no bar appears at the bottom</b>, then swipe up from the bottom and check that <b>a black “Back to page N” button appears above the slider</b>.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="remove"><div class="wrap">
+  <h2>Remove</h2>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>rm /home/root/xovi/exthome/qt-resource-rebuilder/swipeBackToPage.qmd
+systemctl restart xochitl</pre></div>
+  <p>Rebooting the tablet also returns it to stock temporarily.</p>
+</div></section>
+
+<section class="band alt" id="trouble"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <table class="stack">
+    <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>The bar is back</td><td>A reboot stopped XOVI. Run <code>xovi/start</code> as described in <a href="/en/setup/3.29/#reboot">After a reboot</a>.</td></tr>
+      <tr><td>No “Back to page” button when swiping up</td><td>It appears only after a page change in the open document. Follow a link or turn a page, then swipe up again.</td></tr>
+      <tr><td>The bar still appears after <code>xovi/start</code></td><td>Check that the file is listed by <code>ls ~/xovi/exthome/qt-resource-rebuilder/</code>, then check the log below.</td></tr>
+      <tr><td>The interface looks wrong</td><td>Reboot to return to stock, then delete the file using <a href="#remove">Remove</a>. Check your OS version and for conflicting extensions.</td></tr>
+    </tbody>
+  </table>
+  <h3>Check the log</h3>
+  <div class="cmd"><span class="where rm">Tablet</span><pre>journalctl -u xochitl -n 300 --no-pager | grep -i -E "qt-resource|qmldiff|swipeBack"</pre></div>
+</div></section>
+
+<section class="band" id="file"><div class="wrap">
+  <h2>The file</h2>
+  <p>It lives in <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code>. It replaces the function that shows the “Back to page” bar with one that does nothing, and adds a small item that remembers the return page and a button shown above the page slider. The numbers are hashed names of interface components; the file contains no reMarkable code.</p>
+  <div class="cmd"><pre data-qmd-src="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd"></pre></div>
+  <p><a href="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd">Raw file</a> · <a href="/downloads/swipe-back-to-page-3.29.zip">Download zip</a></p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks is provided without warranty. No compensation for any loss or damage (see the <a href="/en/#disclaimer">disclaimer</a>).</p>
+  <p>reMarkable is a trademark of reMarkable AS. rm-tweaks is an unofficial project, not affiliated with reMarkable. Credit for the works this tweak is based on is given at the top of its file.</p>
+  <p><a href="/en/">Home</a> · <a href="/en/swipe-back-to-page/">Versions of this tweak</a> · <a href="{{REPO_URL}}">GitHub</a> · <a href="/ja/swipe-back-to-page/3.29/" lang="ja">日本語</a></p>
+</div></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

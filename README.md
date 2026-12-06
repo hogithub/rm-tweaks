@@ -19,6 +19,7 @@ rm-tweaks is a collection of [XOVI](https://github.com/asivery/xovi) extensions
 | Tweak | What it does | OS | Tested on |
 |---|---|---|---|
 | [hide-back-to-page-bar](extensions/hide-back-to-page-bar/) | Hides the "Back to page N" bar shown after following a PDF link | 3.29 | Paper Pro Move 3.29.1.0 |
+| [swipe-back-to-page](extensions/swipe-back-to-page/) | Hides that bar, and shows "Back to page N" above the page slider when you swipe up from the bottom, in PDFs and standard notebooks (use either this or hide-back-to-page-bar) | 3.29 | Paper Pro Move 3.29.1.0 |
 
 ## PDF templates
 
@@ -33,7 +34,8 @@ PDF templates need no XOVI. Send the PDF to the tablet like any other PDF.
 1. Set up XOVI and qt-resource-rebuilder (once), using the setup page for your
    OS version: https://rm-tweaks.com/en/setup/ (English) / https://rm-tweaks.com/ja/setup/ (Japanese)
 2. Copy the tweak's `.qmd` file for your OS version to
-   `/home/root/xovi/exthome/qt-resource-rebuilder/`
+   `/home/root/xovi/exthome/qt-resource-rebuilder/` (first remove any tweak
+   listed under Conflicts in the tweak's README)
 3. Run `xovi/start`
 
 Paper Pro and Paper Pro Move require developer mode, and enabling it
@@ -44,6 +46,8 @@ factory-resets the device.
 ```
 extensions/<tweak>/<os-version>/*.qmd   the tweak files (source of truth)
 extensions/<tweak>/README.md            per-tweak notes
+extensions/<tweak>/conflicts.json       rm-tweaks tweaks that cannot be used together with it
+                                        (the install steps on the website remove them first)
 web/index.html                          entry page: sends visitors to /ja/ or /en/ by browser language
 web/ja/, web/en/                        Japanese and English pages (same layout under each)
 web/{ja,en}/setup/<os-version>/         setup page for one OS version
@@ -101,6 +105,7 @@ an `SPDX-License-Identifier` line. The full texts are in [LICENSES/](LICENSES/).
 |---|---|
 | everything else | MIT |
 | `extensions/hide-back-to-page-bar/` | GPL-3.0-only (based on a GPL-licensed work) |
+| `extensions/swipe-back-to-page/` | GPL-3.0-only (based on GPL-licensed works) |
 | `web/files/` (PDF templates and their previews) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (the design; embedded fonts follow their own authors' terms) |
 
 ## Credits

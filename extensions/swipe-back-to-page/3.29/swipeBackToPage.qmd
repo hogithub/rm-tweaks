@@ -1,0 +1,220 @@
+; swipeBackToPage.qmd — rm-tweaks, for reMarkable OS 3.29
+; Hides the "Back to page N" bar after following a PDF link. Instead, while the
+; page slider is open (swipe up from the bottom), a "Back to page N" button is
+; shown just above the slider.
+;
+; The return page is the page you were on just before the last page change,
+; however the page changed (link, page turn, "Back to page"):
+;   - dragging the slider -> the page where the drag started
+;     (pages passed while dragging are not counted)
+;   - "Back to page" -> the page you left, so pressing it again toggles
+; It is updated right away, also while the slider is shown.
+; Opening another document forgets it.
+; While the slider is shown, its knob follows the page, and after "Back to page"
+; the slider hides 4 s after the last press (as after a drag).
+;
+; Copyright (C) 2026 Alessio Faraci (hideBackToPageBar.qmd and navHistory.qmd,
+;   https://github.com/alefaraci/xovi-qmd-extensions — the bar-above-the-slider
+;   layout and the page-id tracking follow navHistory.qmd)
+; Copyright (C) 2026 Hiroshi (rm-tweaks)
+; SPDX-License-Identifier: GPL-3.0-only
+;
+; Changes from the original works: a new extension combining the bar hiding of
+; hideBackToPageBar.qmd with a "Back to page" button shown with the page slider
+; (rm-tweaks, 2026-12-06). Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
+;
+; Requires: XOVI + qt-resource-rebuilder (https://github.com/asivery/rm-xovi-extensions)
+; Conflicts: hide-back-to-page-bar, hide-hyperlink-back-button (modify the same function)
+;
+; Hashed names (checked against the 3.29.1.0 hashtab):
+;   1224665461898798997  /qml/device/view/documentview/DocumentView.qml
+;   8397993708429497603  FocusScope        6504254477  root
+;   5728643844066569666  DeviceSceneView   254547437090201330  sceneView
+;   6502786168           Item              15549782143769420265  _uiContainer
+;   18195120765075523889 onDisplayLinkNotification
+
+AFFECT [[1224665461898798997]]
+
+    ; 1) The link bar is not shown. (The page change itself is caught in 2.)
+    TRAVERSE [[8397993708429497603]]#[[6504254477]] > [[5728643844066569666]]#[[254547437090201330]]
+        REPLACE [[18195120765075523889]] WITH {
+            ~&18195120765075523889&~: (linkedPage, currPage) => {}
+        }
+    END TRAVERSE
+
+    ; 2) Remembers the return page.
+    TRAVERSE [[8397993708429497603]]#[[6504254477]]
+        LOCATE AFTER ALL
+        INSERT {
+            Item {
+                id: rmtSwipeBack
+                // Pages are kept as page ids, so inserting or deleting pages
+                // in a notebook does not shift the return page.
+                property string returnKey: ""
+                property string curKey: {
+                    var d = sceneView.document;
+                    var p = sceneView.page;
+                    if (!d || p < 0) return "";
+                    var k = d.idForPage(p);
+                    return k ? k : "";
+                }
+                // The page we were on before the current page change. While the
+                // slider is being dragged it is not updated, so it stays at the
+                // page where the drag started.
+                property string lastKey: ""
+                property bool dragging: pageSlider.pressed
+                property string docId: {
+                    var d = sceneView.document;
+                    return (d && d.id) ? d.id : "";
+                }
+
+                function indexOf(key) {
+                    var d = sceneView.document;
+                    if (!d || !key) return -1;
+                    try {
+                        var i = d.pageForId(key);
+                        if (typeof i === "number" && i >= 0 && d.idForPage(i) === key) return i;
+                    } catch (e) {}
+                    return -1;
+                }
+                property int returnIndex: {
+                    var _k = rmtSwipeBack.returnKey;
+                    var _c = rmtSwipeBack.curKey;
+                    return rmtSwipeBack.indexOf(rmtSwipeBack.returnKey);
+                }
+
+                // Back to page: just open the page. The page change below makes
+                // the page we left the new return page, so pressing it again
+                // toggles between the two.
+                function goBack() {
+                    var idx = rmtSwipeBack.returnIndex;
+                    if (idx < 0) return;
+                    sceneView.openPage(idx, DocumentView.ScrollPosition.SaveAndRestore);
+                    rmtSwipeBack.restartAutoHide();
+                }
+
+                // The slider hides itself with its own 4 s timer, which it starts
+                // only when a drag is released (checked on 3.29.1.0: the only
+                // Timer in pageSlider.data, interval 4000; the slider hides exactly
+                // 4.0 s after it starts). "Back to page" does not start it, so we
+                // (re)start it here: the slider hides 4 s after the last press.
+                function hideTimer() {
+                    try {
+                        var d = pageSlider.data;
+                        for (var i = 0; i < d.length; i++) {
+                            var t = d[i];
+                            if (String(t).indexOf("QQmlTimer") === 0 && t.interval === 4000) return t;
+                        }
+                    } catch (e) {}
+                    return null;
+                }
+                function restartAutoHide() {
+                    var t = rmtSwipeBack.hideTimer();
+                    // Not found (e.g. another OS version): do nothing; the slider
+                    // then stays until tapped elsewhere, as before.
+                    if (t) t.restart();
+                }
+
+                // The slider's knob is two items (the knob and its ring, both 18
+                // wide) inside the slider's track item. They are created each time
+                // the slider is shown and placed once from the current page; they
+                // do not follow later page changes. So when the page changes while
+                // the slider is shown, move them with the same formula
+                // (x = page / lastPage * trackWidth - half the knob width; checked
+                // against the 3.29.1.0 slider: page 16 -> 192, 14 -> 167, 30 -> 369).
+                // The next time the slider is shown, new knob items are created,
+                // so nothing we set here stays behind.
+                function knobItems() {
+                    var found = [];
+                    try {
+                        var track = pageSlider.children[0];
+                        var kids = track.children;
+                        for (var i = 0; i < kids.length; i++) {
+                            var c = kids[i];
+                            if (String(c).indexOf("QQuickItem_QML") === 0 && Math.round(c.width) === 18)
+                                found.push(c);
+                        }
+                    } catch (e) {}
+                    return found;
+                }
+                function moveKnob() {
+                    if (!pageSlider.visible || pageSlider.pressed) return;
+                    var last = pageSlider.to;
+                    var p = sceneView.page;
+                    if (!(last > 0) || p < 0) return;
+                    var track = pageSlider.children[0];
+                    var knobs = rmtSwipeBack.knobItems();
+                    for (var i = 0; i < knobs.length; i++)
+                        knobs[i].x = p / last * track.width - knobs[i].width / 2;
+                }
+
+                // Every page change (link, page turn, Back to page, slider) makes
+                // the page we left the return page, right away, even while the
+                // slider is shown. While the slider is being dragged, the pages
+                // passed on the way are not counted (lastKey is kept at the page
+                // where the drag started; see onDraggingChanged).
+                onCurKeyChanged: {
+                    var cur = rmtSwipeBack.curKey;
+                    if (cur === "") return;
+                    if (rmtSwipeBack.dragging) return;
+                    var from = rmtSwipeBack.lastKey;
+                    rmtSwipeBack.lastKey = cur;
+                    if (from !== "" && from !== cur)
+                        rmtSwipeBack.returnKey = from;
+                    if (pageSlider.visible) rmtSwipeBack.moveKnob();
+                }
+
+                // Drag ended: if the page already changed during the drag, the
+                // page where the drag started becomes the return page. If the page
+                // changes only after release, onCurKeyChanged handles it (lastKey
+                // is still the start page).
+                onDraggingChanged: {
+                    if (rmtSwipeBack.dragging) return;
+                    var cur = rmtSwipeBack.curKey;
+                    var from = rmtSwipeBack.lastKey;
+                    if (cur === "" || from === cur) return;
+                    rmtSwipeBack.lastKey = cur;
+                    if (from !== "") rmtSwipeBack.returnKey = from;
+                }
+
+                onDocIdChanged: {
+                    rmtSwipeBack.returnKey = "";
+                    rmtSwipeBack.lastKey = rmtSwipeBack.curKey;
+                }
+                Component.onCompleted: rmtSwipeBack.lastKey = rmtSwipeBack.curKey
+            }
+        }
+    END TRAVERSE
+
+    ; 3) The button above the page slider.
+    TRAVERSE [[8397993708429497603]]#[[6504254477]] > [[6502786168]]#[[15549782143769420265]]
+        LOCATE AFTER ALL
+        INSERT {
+            Rectangle {
+                id: rmtSwipeBackBar
+                visible: pageSlider.visible && rmtSwipeBack.returnIndex >= 0
+                anchors.bottom: pageSlider.top
+                anchors.bottomMargin: 12
+                anchors.right: pageSlider.right
+                anchors.rightMargin: 40
+                height: 74
+                width: rmtSwipeBackText.width + 56
+                z: 100000
+                radius: 12
+                color: "black"
+                Text {
+                    id: rmtSwipeBackText
+                    anchors.centerIn: parent
+                    color: "white"
+                    font.pointSize: 21
+                    text: "Back to page " + (rmtSwipeBack.returnIndex + 1)
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: () => rmtSwipeBack.goBack()
+                }
+            }
+        }
+    END TRAVERSE
+
+END AFFECT

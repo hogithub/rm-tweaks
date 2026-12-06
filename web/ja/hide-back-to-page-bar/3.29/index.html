@@ -73,6 +73,7 @@
       <li><b>OS 3.29 専用です。</b>ほかのバージョンでは使わないでください。ほかの版の方は<a href="/ja/hide-back-to-page-bar/">版の一覧</a>へ。</li>
       <li>先に<a href="/ja/setup/3.29/">共通の手順（OS 3.29）</a>で XOVI を入れておく必要があります。</li>
       <li><code>hide-hyperlink-back-button</code> とは一緒に使えません（同じ場所を書き換えるため）。入っている場合は <code>vellum del hide-hyperlink-back-button</code> で外してください。</li>
+      <li>rm-tweaks の <a href="/ja/swipe-back-to-page/">swipe-back-to-page</a>（帯を消して、スワイプで「Back to page」を出す拡張）とも一緒に使えません。入っている場合は、下の「入れる」の手順の中で外します。</li>
     </ul>
   </div>
 </div></section>
@@ -82,6 +83,9 @@
   <ol class="steps">
     <li><h3>タブレットに入る</h3>
       <div class="cmd"><span class="where pc">パソコン</span><pre>ssh root@10.11.99.1</pre></div></li>
+    <li><h3>一緒に使えない拡張を外す</h3>
+      <p>rm-tweaks の一緒に使えない拡張が入っていたら外します。入っていなければ何も起きません（何も表示されません）。</p>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>{{REMOVE_CONFLICTS:hide-back-to-page-bar}}</pre></div></li>
     <li><h3>拡張ファイルを作る</h3>
       <p>下をまとめてコピーして、タブレットの画面に貼り付けます。最後に <code>hashtab</code> と <code>hideBackToPageBar.qmd</code> が表示されれば成功です。</p>
       <div class="cmd"><span class="where rm">タブレット</span><pre data-qmd-src="/extensions/hide-back-to-page-bar/3.29/hideBackToPageBar.qmd" data-mode="heredoc" data-dir="/home/root/xovi/exthome/qt-resource-rebuilder"></pre></div>

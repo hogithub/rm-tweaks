@@ -73,6 +73,7 @@
       <li><b>OS 3.29 only.</b> Do not use it on other versions. For other versions, see the <a href="/en/hide-back-to-page-bar/">list of versions</a>.</li>
       <li>Install XOVI first, following <a href="/en/setup/3.29/">Setup (OS 3.29)</a>.</li>
       <li>Not compatible with <code>hide-hyperlink-back-button</code>, which modifies the same function. If it is installed, remove it with <code>vellum del hide-hyperlink-back-button</code>.</li>
+      <li>Also not compatible with rm-tweaks' <a href="/en/swipe-back-to-page/">swipe-back-to-page</a> (hides the bar and shows "Back to page" when you swipe up). If it is installed, the install steps below remove it.</li>
     </ul>
   </div>
 </div></section>
@@ -82,6 +83,9 @@
   <ol class="steps">
     <li><h3>Connect to the tablet</h3>
       <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div></li>
+    <li><h3>Remove tweaks that cannot be used together</h3>
+      <p>Removes the rm-tweaks tweaks that cannot be used with this one, if installed. If none is installed, nothing happens (nothing is shown).</p>
+      <div class="cmd"><span class="where rm">Tablet</span><pre>{{REMOVE_CONFLICTS:hide-back-to-page-bar}}</pre></div></li>
     <li><h3>Create the tweak file</h3>
       <p>Copy the whole block below and paste it into the tablet session. At the end you should see <code>hashtab</code> and <code>hideBackToPageBar.qmd</code> listed.</p>
       <div class="cmd"><span class="where rm">Tablet</span><pre data-qmd-src="/extensions/hide-back-to-page-bar/3.29/hideBackToPageBar.qmd" data-mode="heredoc" data-dir="/home/root/xovi/exthome/qt-resource-rebuilder"></pre></div>

@@ -2,6 +2,18 @@
 
 Newest first. One entry per change to a tweak or to supported OS versions.
 
+## 2026-12-06
+
+- **swipe-back-to-page**: first release for OS 3.29. Hides the "Back to page N"
+  bar after following a PDF link, and shows a "Back to page N" button above the
+  page slider when you swipe up from the bottom, in PDFs and in standard
+  notebooks. Pressing it switches between two pages; the slider then hides
+  4 seconds after the last press.
+  Tested on reMarkable Paper Pro Move, OS 3.29.1.0. GPL-3.0-only.
+- **hide-back-to-page-bar** and **swipe-back-to-page** cannot be used together.
+  Each tweak page now has an install step that removes the other one if it is
+  installed (generated from `extensions/<tweak>/conflicts.json`).
+
 ## 2026-12-05
 
 - License: MIT for the repository. `hide-back-to-page-bar` is GPL-3.0-only

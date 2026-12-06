@@ -8,12 +8,18 @@
   The LICENSE in each zip follows the SPDX-License-Identifier line of its .qmd files
   (texts in LICENSES/); files without one are MIT.
 - Replaces {{REPO_URL}} in the pages with "repo_url" from site.json.
+- Replaces {{REMOVE_CONFLICTS:<extension>}} in the pages with commands that
+  remove the files of the rm-tweaks extensions that cannot be used together with
+  <extension> (listed in extensions/<extension>/conflicts.json), if present.
+  The lists must name each other both ways, and the version pages of an
+  extension with conflicts must contain the placeholder; otherwise the build stops.
 
 Standard library only. Used as the Cloudflare Pages build command:
     python3 tools/build.py      (build output directory: site)
 Local preview:
     python3 tools/build.py && python3 -m http.server -d site 8000
 """
+import html
 import json
 import re
 import shutil
@@ -35,9 +41,67 @@ def license_of(qmd: Path) -> str:
     return m.group(1) if m else "MIT"
 
 
+# Where qt-resource-rebuilder reads .qmd files on the tablet.
+QRR_DIR = "/home/root/xovi/exthome/qt-resource-rebuilder"
+CONFLICTS_PLACEHOLDER = re.compile(r"\{\{REMOVE_CONFLICTS:([a-z0-9-]+)\}\}")
+
+
+def extension_names() -> list:
+    return sorted(p.name for p in EXT.iterdir() if p.is_dir())
+
+
+def conflicts_of(name: str) -> list:
+    """Extensions of ours that cannot be used together with `name`."""
+    path = EXT / name / "conflicts.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return list(data.get("extensions", []))
+
+
+def check_conflicts() -> None:
+    """Stop the build if a conflict list names an unknown extension, is not
+    mirrored by the other extension, or a version page lacks the placeholder."""
+    names = extension_names()
+    for name in names:
+        others = conflicts_of(name)
+        for other in others:
+            if other not in names:
+                raise SystemExit(f"{name}/conflicts.json: unknown extension {other}")
+            if other == name:
+                raise SystemExit(f"{name}/conflicts.json: lists itself")
+            if name not in conflicts_of(other):
+                raise SystemExit(f"{name}/conflicts.json lists {other}, but {other}/conflicts.json does not list {name}")
+        if not others:
+            continue
+        mark = "{{REMOVE_CONFLICTS:" + name + "}}"
+        for ver_dir in sorted(p for p in (EXT / name).iterdir() if p.is_dir()):
+            for lang in ("ja", "en"):
+                page = WEB / lang / name / ver_dir.name / "index.html"
+                if page.exists() and mark not in page.read_text(encoding="utf-8"):
+                    raise SystemExit(f"{page.relative_to(ROOT)}: missing {mark}")
+
+
+def remove_conflicts_command(name: str) -> str:
+    """Shell lines that remove the .qmd files of the extensions that conflict
+    with `name`, only when they are present (no error when they are not)."""
+    lines = []
+    for other in conflicts_of(name):
+        files = sorted({q.name for q in (EXT / other).glob("*/*.qmd")})
+        if not files:
+            raise SystemExit(f"{other}: no .qmd files to remove")
+        for f in files:
+            path = f"{QRR_DIR}/{f}"
+            lines.append(f"if [ -f {path} ]; then rm {path}; fi")
+    if not lines:
+        raise SystemExit(f"{{{{REMOVE_CONFLICTS:{name}}}}} used, but {name} has no conflicts.json entries")
+    return "\n".join(lines)
+
+
 def main() -> int:
     config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     repo_url = config["repo_url"].rstrip("/")
+    check_conflicts()
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -46,7 +110,10 @@ def main() -> int:
 
     for page in OUT.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
-        page.write_text(text.replace("{{REPO_URL}}", repo_url), encoding="utf-8")
+        text = text.replace("{{REPO_URL}}", repo_url)
+        text = CONFLICTS_PLACEHOLDER.sub(
+            lambda m: html.escape(remove_conflicts_command(m.group(1))), text)
+        page.write_text(text, encoding="utf-8")
 
     downloads = OUT / "downloads"
     downloads.mkdir()

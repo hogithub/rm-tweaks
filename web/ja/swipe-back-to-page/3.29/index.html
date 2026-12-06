@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スワイプで Back to page（OS 3.29）— rm-tweaks</title>
+<meta name="description" content="reMarkable OS 3.29 で、PDF のリンクをたどったあとに出る「Back to page N」の帯を消し、下からスワイプしたときだけページのスライドバーの上に「Back to page」を出す XOVI 拡張。PDF でも標準のノートでも使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" hreflang="ja" href="https://rm-tweaks.com/ja/swipe-back-to-page/3.29/">
+<link rel="alternate" hreflang="en" href="https://rm-tweaks.com/en/swipe-back-to-page/3.29/">
+<link rel="alternate" hreflang="x-default" href="https://rm-tweaks.com/en/swipe-back-to-page/3.29/">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/ja/">rm-tweaks</a>
+  <nav><a href="/ja/#tweaks">拡張機能</a><a href="/ja/setup/">共通の手順</a><a href="/ja/#disclaimer">免責事項</a><a href="{{REPO_URL}}">GitHub</a><a href="/en/swipe-back-to-page/3.29/" lang="en">English</a></nav>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h1>スワイプで Back to page（OS 3.29）</h1>
+      <p>PDF のリンクで別のページに飛ぶと、画面の下に「Back to page N」の帯が出て、手書きの邪魔になります。この拡張機能は、その帯を出さないようにします。戻りたいときは、画面の下から上へスワイプしてページのスライドバーを出すと、その上に黒い「Back to page N」が出ます。PDF でも標準のノートでも、ページを移ったあとなら使えます。</p>
+      <p>このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/ja/swipe-back-to-page/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。</p>
+    </div>
+    <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
+      <rect x="24" y="16" width="204" height="300" rx="16" fill="#0b3d27" opacity=".35"/>
+      <rect x="18" y="10" width="204" height="300" rx="16" fill="#f7f8f6" stroke="#0b0b10" stroke-width="3"/>
+      <rect x="34" y="28" width="172" height="264" rx="4" fill="#fff"/>
+      <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/></g>
+      <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="86" y="200" width="110" height="28" rx="6" fill="#0b0b10"/>
+      <text x="141" y="219" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">Back to page 3</text>
+      <rect x="44" y="240" width="152" height="40" rx="6" fill="#f7f8f6" stroke="#0b0b10" stroke-width="2"/>
+      <line x1="56" y1="262" x2="184" y2="262" stroke="#0b0b10" stroke-width="2"/>
+      <circle cx="96" cy="262" r="7" fill="#00a862" stroke="#0b0b10" stroke-width="2"/>
+      <path d="M120 312v-22m-8 8 8-8 8 8" fill="none" stroke="#007a47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+  </div>
+  <div class="kv">
+    <div><b>OS 3.29</b><span>このページの版</span></div>
+    <div><b>Paper Pro Move</b><span>3.29.1.0 で動作確認</span></div>
+    <div><b>ファイル1つ</b><span>swipeBackToPage.qmd</span></div>
+    <div><b>GPL-3.0</b><span>ライセンス</span></div>
+  </div>
+</div></section>
+
+<nav class="toc"><div class="scroll">
+  <a href="#use">使い方</a><a href="#tested">動作確認した組み合わせ</a><a href="#before">始める前に</a><a href="#install">入れる</a><a href="#remove">外す</a><a href="#trouble">困ったとき</a><a href="#file">ファイルの中身</a>
+</div></nav>
+
+<section class="band" id="use"><div class="wrap">
+  <h2>使い方</h2>
+  <ul>
+    <li>PDF でも標準のノートでも使えます。</li>
+    <li>PDF のリンクで飛んだり、ページをめくったりしても、画面の下に帯は出ません。</li>
+    <li>戻りたいときは、画面の下から上へスワイプします。ページのスライドバーが出て、その上に黒い「Back to page N」が出ます。</li>
+    <li>N は、最後にページを移る前にいたページです（リンク・ページめくり・スライドバー・Back to page のどれで移っても）。スライドバーを指で動かしたときは、動かし始める前のページです。</li>
+    <li>黒い「Back to page N」を押すとそのページへ戻り、表示が「Back to page （元のページ）」に変わります。続けて押すと、2つのページを行き来できます。</li>
+    <li>押したあとは、最後に押してから約4秒でスライドバーと一緒に消えます（スライドバーを指で動かして離したときと同じです）。黒い四角の外をタップしても閉じます。</li>
+    <li>別の書類を開くと、戻り先は忘れます（その書類でページを移るまで、黒い「Back to page」は出ません）。</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="tested"><div class="wrap">
+  <h2>動作確認した組み合わせ</h2>
+  <p>このページのファイルと手順は、次の組み合わせで実際に入れて、上の使い方どおりに動くことを確かめたものです。</p>
+  <table class="stack">
+    <thead><tr><th>確認日</th><th>端末</th><th>OS</th><th>xovi</th><th>qt-resource-rebuilder</th></tr></thead>
+    <tbody>
+      <tr><td class="nowrap">2026-12-06</td><td>Paper Pro Move</td><td class="nowrap">3.29.1.0</td><td class="nowrap">0.3.3-r3</td><td>xovi-extensions 19.0.1</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>これ以外の組み合わせでは確認していません。</b>Paper Pro や reMarkable 2 の 3.29、3.29.1.0 以外の 3.29 でも動く見込みはありますが、未確認です。画面の大きさが違う端末では、黒い「Back to page」の位置や、スライドバーのつまみの動きがずれるかもしれません。</div>
+</div></section>
+
+<section class="band" id="before"><div class="wrap">
+  <div class="warnbox">
+    <h2>始める前に</h2>
+    <ul>
+      <li><b>すべて自己責任で行ってください。いかなる損害についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/ja/#disclaimer">免責事項</a>に同意したものとみなします。</li>
+      <li><b>OS 3.29 専用です。</b>ほかのバージョンでは使わないでください。ほかの版の方は<a href="/ja/swipe-back-to-page/">版の一覧</a>へ。</li>
+      <li>先に<a href="/ja/setup/3.29/">共通の手順（OS 3.29）</a>で XOVI を入れておく必要があります。</li>
+      <li>rm-tweaks の <a href="/ja/hide-back-to-page-bar/">hide-back-to-page-bar</a>（帯を消すだけの拡張）とは一緒に使えません。入っている場合は、下の「入れる」の手順の中で外します。</li>
+      <li><code>hide-hyperlink-back-button</code> とも一緒に使えません（同じ場所を書き換えるため）。入っている場合は <code>vellum del hide-hyperlink-back-button</code> で外してください。</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt" id="install"><div class="wrap">
+  <h2>入れる</h2>
+  <ol class="steps">
+    <li><h3>タブレットに入る</h3>
+      <div class="cmd"><span class="where pc">パソコン</span><pre>ssh root@10.11.99.1</pre></div></li>
+    <li><h3>一緒に使えない拡張を外す</h3>
+      <p>rm-tweaks の一緒に使えない拡張が入っていたら外します。入っていなければ何も起きません（何も表示されません）。</p>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>{{REMOVE_CONFLICTS:swipe-back-to-page}}</pre></div></li>
+    <li><h3>拡張ファイルを作る</h3>
+      <p>下をまとめてコピーして、タブレットの画面に貼り付けます。最後に <code>hashtab</code> と <code>swipeBackToPage.qmd</code> が表示されれば成功です。</p>
+      <div class="cmd"><span class="where rm">タブレット</span><pre data-qmd-src="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd" data-mode="heredoc" data-dir="/home/root/xovi/exthome/qt-resource-rebuilder"></pre></div>
+      <p class="legend">ファイルで受け取りたい場合は <a href="/downloads/swipe-back-to-page-3.29.zip">zip をダウンロード</a>（.qmd・LICENSE・README 入り）して、<code>scp swipeBackToPage.qmd root@10.11.99.1:/home/root/xovi/exthome/qt-resource-rebuilder/</code> でコピーしても同じです。</p></li>
+    <li><h3>XOVI を起動して確かめる</h3>
+      <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/start</pre></div>
+      <p>画面が一度消えて立ち上がり直します。リンクのある PDF を開いてリンクをタップし、<b>下に帯が出ないこと</b>、そのあと下から上へスワイプして<b>スライドバーの上に黒い「Back to page N」が出ること</b>を確かめます。</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="remove"><div class="wrap">
+  <h2>外す</h2>
+  <div class="cmd"><span class="where rm">タブレット</span><pre>rm /home/root/xovi/exthome/qt-resource-rebuilder/swipeBackToPage.qmd
+systemctl restart xochitl</pre></div>
+  <p>タブレットを再起動するだけでも、一時的に元の状態に戻ります。</p>
+</div></section>
+
+<section class="band alt" id="trouble"><div class="wrap">
+  <h2>困ったとき</h2>
+  <table class="stack">
+    <thead><tr><th>症状</th><th>やること</th></tr></thead>
+    <tbody>
+      <tr><td>帯がまた出るようになった</td><td>再起動で XOVI が止まっています。<a href="/ja/setup/3.29/#reboot">再起動したら</a>の手順で <code>xovi/start</code>。</td></tr>
+      <tr><td>スワイプしても黒い「Back to page」が出ない</td><td>その書類を開いてから、まだページを移っていないと出ません。リンクで飛ぶかページをめくってから、もう一度スワイプしてください。</td></tr>
+      <tr><td><code>xovi/start</code> 後も帯が出る</td><td>ファイルがあるか <code>ls ~/xovi/exthome/qt-resource-rebuilder/</code> で確認し、下のログを見る。</td></tr>
+      <tr><td>画面がおかしい</td><td>タブレットを再起動して元に戻し、<a href="#remove">外す</a>の手順でファイルを消す。OS のバージョンと、ほかの拡張との衝突を確認する。</td></tr>
+    </tbody>
+  </table>
+  <h3>ログを見る</h3>
+  <div class="cmd"><span class="where rm">タブレット</span><pre>journalctl -u xochitl -n 300 --no-pager | grep -i -E "qt-resource|qmldiff|swipeBack"</pre></div>
+</div></section>
+
+<section class="band" id="file"><div class="wrap">
+  <h2>ファイルの中身</h2>
+  <p>置き場所は <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code> です。「Back to page」の帯を表示する関数を何もしない関数に置き換え、戻り先のページを覚える部品と、スライドバーの上に出すボタンを足しています。数字は画面の部品の名前を変換したもので、reMarkable 社のプログラムそのものは含んでいません。</p>
+  <div class="cmd"><pre data-qmd-src="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd"></pre></div>
+  <p><a href="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd">ファイル単体</a> ・ <a href="/downloads/swipe-back-to-page-3.29.zip">zip をダウンロード</a></p>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <p>rm-tweaks は無保証です。利用によって生じたいかなる損害も補償しません（<a href="/ja/#disclaimer">免責事項</a>）。</p>
+  <p>reMarkable は reMarkable AS の商標です。rm-tweaks は reMarkable 社とは関係のない非公式プロジェクトです。この拡張機能の元になった作品のクレジットは、ファイルの冒頭に記載しています。</p>
+  <p><a href="/ja/">トップ</a> ・ <a href="/ja/swipe-back-to-page/">この拡張機能の版の一覧</a> ・ <a href="{{REPO_URL}}">GitHub</a> ・ <a href="/en/swipe-back-to-page/3.29/" lang="en">English</a></p>
+</div></footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

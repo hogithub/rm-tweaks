@@ -7,9 +7,11 @@ PDF のリンクで別のページに飛んだあとに出る「Back to page N�
 
 ## Install
 
-Copy the file for your OS version to the tablet, then start XOVI:
+First remove `swipe-back-to-page` if it is installed (see Conflicts), then
+copy the file for your OS version to the tablet and start XOVI:
 
 ```sh
+ssh root@10.11.99.1 'if [ -f /home/root/xovi/exthome/qt-resource-rebuilder/swipeBackToPage.qmd ]; then rm /home/root/xovi/exthome/qt-resource-rebuilder/swipeBackToPage.qmd; fi'
 scp hideBackToPageBar.qmd root@10.11.99.1:/home/root/xovi/exthome/qt-resource-rebuilder/
 ssh root@10.11.99.1 xovi/start
 ```
@@ -31,8 +33,12 @@ systemctl restart xochitl
 
 ## Conflicts
 
-Do not use together with `hide-hyperlink-back-button`, which modifies the same
-function.
+Use only one of these, as they modify the same function:
+
+- `swipe-back-to-page` (rm-tweaks; it also hides the bar, and shows a "Back to
+  page" button with the page slider instead. Listed in `conflicts.json`, so the
+  install steps on the website remove it first)
+- `hide-hyperlink-back-button`
 
 ## How it works
 
