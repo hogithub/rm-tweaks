@@ -62,6 +62,9 @@ a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:2px solid var(
 /* warnings and notes */
 .warnbox{border:2px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:18px 20px}
 .warnbox h2{color:var(--warn);font-size:22px}.warnbox ul{margin:8px 0 0;padding-left:1.2em}.warnbox li{margin:6px 0}
+/* The one warning that must not be missed (e.g. developer mode erases the tablet). */
+.alert{background:var(--warn);color:var(--bg);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:18px;font-weight:700;line-height:1.6}
+.alert span{display:block;font-size:15px;font-weight:600}
 .note{border-left:4px solid var(--ink);background:var(--mist);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
 .alt .note{background:var(--bg)}
 .note.warn{border-color:var(--warn);background:var(--warnbg)}

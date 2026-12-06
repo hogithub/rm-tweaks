@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Swipe for Back to page (OS 3.29) — rm-tweaks</title>
-<meta name="description" content="A XOVI tweak for reMarkable OS 3.29 that hides the “Back to page N” bar shown after following a PDF link, and shows “Back to page” and a Page overview button above the page slider only when you swipe up from the bottom. Works in PDFs and in standard notebooks.">
+<meta name="description" content="A XOVI tweak for reMarkable OS 3.29 that hides the “Back to page N” bar shown after following a PDF link, and shows “Back to page”, a Page overview button and a button that scrolls to the top of the page above the page slider only when you swipe up from the bottom. Works in PDFs and in standard notebooks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
@@ -23,7 +23,7 @@
   <div class="grid">
     <div>
       <h1>Swipe for Back to page (OS 3.29)</h1>
-      <p>When you follow a link in a PDF, reMarkable shows a “Back to page N” bar at the bottom of the screen, which gets in the way of handwriting. This tweak stops that bar from appearing. To go back, swipe up from the bottom to open the page slider: a black “Back to page N” button appears above it. This works in PDFs and in standard notebooks, once you have changed pages. Next to it, a button opens the page overview (the same view as “Page overview” in the top-right menu).</p>
+      <p>When you follow a link in a PDF, reMarkable shows a “Back to page N” bar at the bottom of the screen, which gets in the way of handwriting. This tweak stops that bar from appearing. To go back, swipe up from the bottom to open the page slider: a black “Back to page N” button appears above it. This works in PDFs and in standard notebooks, once you have changed pages. Next to it, a button opens the page overview (the same view as “Page overview” in the top-right menu). When you have scrolled down, an arrow button further left takes you back to the top of the page in one step.</p>
       <p>This page is <b>for tablets running OS 3.29</b>. On another version, open your version’s page from the <a href="/en/swipe-back-to-page/" style="color:#fff">list of versions</a>.</p>
     </div>
     <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
@@ -33,10 +33,12 @@
       <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/></g>
       <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
-      <rect x="86" y="200" width="110" height="28" rx="6" fill="#0b0b10"/>
-      <text x="141" y="219" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">Back to page 3</text>
-      <rect x="54" y="200" width="28" height="28" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
-      <g fill="none" stroke="#0b0b10" stroke-width="1.5"><rect x="61" y="207" width="6" height="6"/><rect x="69" y="207" width="6" height="6"/><rect x="61" y="215" width="6" height="6"/><rect x="69" y="215" width="6" height="6"/></g>
+      <rect x="100" y="200" width="96" height="28" rx="6" fill="#0b0b10"/>
+      <text x="148" y="218.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#fff">Back to page 3</text>
+      <rect x="68" y="200" width="28" height="28" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
+      <g fill="none" stroke="#0b0b10" stroke-width="1.5"><rect x="75" y="207" width="6" height="6"/><rect x="83" y="207" width="6" height="6"/><rect x="75" y="215" width="6" height="6"/><rect x="83" y="215" width="6" height="6"/></g>
+      <rect x="36" y="200" width="28" height="28" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
+      <path d="M50 222v-14m-5 5 5-5 5 5" fill="none" stroke="#0b0b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       <rect x="44" y="240" width="152" height="40" rx="6" fill="#f7f8f6" stroke="#0b0b10" stroke-width="2"/>
       <line x1="56" y1="262" x2="184" y2="262" stroke="#0b0b10" stroke-width="2"/>
       <circle cx="96" cy="262" r="7" fill="#211e1c" stroke="#0b0b10" stroke-width="2"/>
@@ -68,7 +70,13 @@
     <li>Opening another document forgets the return page (the button does not appear until you change pages in that document).</li>
     <li>Every swipe also shows a button with the four-squares icon from the top-right menu (white with a black frame): just left of “Back to page”, or at the right end when there is no “Back to page”.</li>
     <li>Press the icon button to open the page overview (the same view as “Page overview” in the top-right menu); the slider closes. Tap a thumbnail to go to that page.</li>
+    <li>When you have scrolled down the page, an up-arrow button also appears (just left of the four-squares icon). Press it to go back to the top of the page in one step, instead of waiting for the e-paper screen to scroll back bit by bit.</li>
+    <li>The arrow button does not appear when you are already at the top of the page. After a press, it hides with the slider about 4 seconds after the last press.</li>
   </ul>
+  <figure style="margin:20px auto 0;max-width:300px;text-align:center">
+    <img src="/files/swipe-back-to-page/screen-3.29.png" width="720" height="1278" alt="The tablet screen. Above the page slider at the bottom, from left: an up-arrow button, a four-squares icon button, and a black “Back to page 1” button" style="width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff" loading="lazy">
+    <figcaption class="legend">After scrolling down and swiping up (Paper Pro Move, OS 3.29.1.0)</figcaption>
+  </figure>
 </div></section>
 
 <section class="band alt" id="tested"><div class="wrap">
@@ -110,7 +118,7 @@
       <p class="legend">Prefer a file? <a href="/downloads/swipe-back-to-page-3.29.zip">Download the zip</a> (.qmd, LICENSE, README) and copy it with <code>scp swipeBackToPage.qmd root@10.11.99.1:/home/root/xovi/exthome/qt-resource-rebuilder/</code>.</p></li>
     <li><h3>Start XOVI and check</h3>
       <div class="cmd"><span class="where rm">Tablet</span><pre>xovi/start</pre></div>
-      <p>The interface restarts. Open a PDF with links and tap one. Check that <b>no bar appears at the bottom</b>, then swipe up from the bottom and check that <b>a black “Back to page N” button appears above the slider, with the icon button just left of it</b>.</p></li>
+      <p>The interface restarts. Open a PDF with links and tap one. Check that <b>no bar appears at the bottom</b>, then swipe up from the bottom and check that <b>a black “Back to page N” button appears above the slider, with the icon button just left of it</b>. On a long page, scroll down and swipe up again: <b>an arrow button</b> appears further left.</p></li>
   </ol>
 </div></section>
 
@@ -138,7 +146,7 @@ systemctl restart xochitl</pre></div>
 
 <section class="band" id="file"><div class="wrap">
   <h2>The file</h2>
-  <p>It lives in <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code>. It replaces the function that shows the “Back to page” bar with one that does nothing, and adds a small item that remembers the return page and two buttons shown above the page slider (“Back to page”, and one that calls the document view’s own function for opening the page overview). The numbers are hashed names of interface components; the file contains no reMarkable code.</p>
+  <p>It lives in <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code>. It replaces the function that shows the “Back to page” bar with one that does nothing, and adds a small item that remembers the return page and three buttons shown above the page slider (“Back to page”, one that calls the document view’s own function for opening the page overview, and one that moves the view to the top with the function that only moves the view). The numbers are hashed names of interface components; the file contains no reMarkable code.</p>
   <div class="cmd"><pre data-qmd-src="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd"></pre></div>
   <p><a href="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd">Raw file</a> · <a href="/downloads/swipe-back-to-page-3.29.zip">Download zip</a></p>
 </div></section>

@@ -4,6 +4,10 @@ Newest first. One entry per change to a tweak or to supported OS versions.
 
 ## 2026-12-06
 
+- **swipe-back-to-page**: adds a scroll-to-top button (an up arrow) above the
+  page slider, just left of the "Page overview" button. It appears only when
+  you are not at the top of the page, and takes you to the top in one step.
+  Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
 - **swipe-back-to-page**: adds a "Page overview" button (the same icon as in
   the "..." menu) above the page slider, every time you swipe up: just left of
   "Back to page", or at the right end when there is no return page. It opens

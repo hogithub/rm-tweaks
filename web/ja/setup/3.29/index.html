@@ -48,10 +48,11 @@
 <section class="band alt" id="before"><div class="wrap">
   <div class="warnbox">
     <h2>始める前に必ず読んでください</h2>
+    <p class="alert">⚠ Paper Pro と Paper Pro Move は「開発者モード」を有効にすると、タブレットの中身がすべて消えます（初期化）。<span>先にクラウド同期などで、ノートを守ってから進めてください。</span></p>
     <ul>
       <li><b>すべて自己責任で行ってください。この手順やファイルを使ったことで生じたいかなる損害（データの消失、端末の故障・起動不能、メーカー保証の対象外になることなどを含む）についても、rm-tweaks の作者および関係者は一切責任を負わず、補償もしません。</b>実行した時点で<a href="/ja/#disclaimer">免責事項</a>に同意したものとみなします。</li>
       <li>reMarkable 社の公式機能ではなく、同社のサポートの対象外です。開発者モードによる不具合は、メーカー保証の対象外です。</li>
-      <li><b>Paper Pro と Paper Pro Move は「開発者モード」が必要です。有効にすると端末が初期化されます。</b>先にクラウド同期などでノートを守ってください。reMarkable 2 は開発者モードなしで ssh で接続できます。</li>
+      <li>Paper Pro と Paper Pro Move は「開発者モード」が必要です（上の注意のとおり、有効にすると初期化されます）。reMarkable 2 は開発者モードなしで ssh で接続できます。</li>
       <li><b>このページは OS 3.29 用です。</b>拡張機能も、OS 3.29 用のページの手順で入れてください。</li>
       <li>XOVI はタブレットを再起動すると止まり、元の状態に戻ります。これは安全のための仕様です。</li>
     </ul>
@@ -67,7 +68,8 @@
     <li><h3>OS のバージョンを確認する</h3>
       <p>タブレットの設定にあるソフトウェア情報でバージョンを確認します。<b>3.29 でなければ、このページの手順は使わず</b>、<a href="/ja/setup/">版の一覧</a>から自分の版のページを開いてください。</p></li>
     <li><h3>開発者モードを有効にする（Paper Pro・Move のみ）</h3>
-      <p>すでに有効なら飛ばしてください。手順は reMarkable の公式ページ（<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a>／<a href="https://developer.remarkable.com/documentation/developer-mode">開発者向け解説</a>）に従ってください。<b>有効にすると端末が初期化されます。</b></p></li>
+      <p class="alert">⚠ 有効にすると、タブレットの中身がすべて消えます（初期化）。<span>先にクラウド同期などで、ノートを守ってから進めてください。</span></p>
+      <p>すでに有効なら飛ばしてください。手順は reMarkable の公式ページ（<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a>／<a href="https://developer.remarkable.com/documentation/developer-mode">開発者向け解説</a>）に従ってください。</p></li>
     <li><h3>ssh のパスワードを確認して、タブレットに入る</h3>
       <p>パスワードと IP アドレスはタブレットの設定の中に表示されます（場所は <a href="https://remarkable.guide/guide/access/ssh.html">remarkable.guide の SSH 解説</a>を参照）。USB でつないだ状態で、次を打ちます。</p>
       <div class="cmd"><span class="where pc">パソコン</span><pre>ssh root@10.11.99.1</pre></div>

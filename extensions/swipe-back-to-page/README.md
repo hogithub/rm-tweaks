@@ -3,11 +3,13 @@
 Hides the "Back to page N" bar that appears at the bottom of the screen after
 following a hyperlink in a PDF. Instead, when you swipe up from the bottom to
 open the page slider, a "Back to page N" button is shown just above it,
-together with a "Page overview" button that opens the page thumbnails.
+together with a "Page overview" button that opens the page thumbnails, and,
+when you have scrolled down, a button that goes back to the top of the page.
 
 PDF のリンクで別のページに飛んだあとに出る「Back to page N」の帯を表示しないようにします。
 代わりに、画面の下から上へスワイプしてページのスライドバーを出したときだけ、その上に
-「Back to page N」のボタンを出します。あわせて、ページの一覧（Page overview）を開くボタンも出します。
+「Back to page N」のボタンを出します。あわせて、ページの一覧（Page overview）を開くボタンと、
+下へスクロールしているときは、ページの一番上へ戻るボタンも出します。
 
 ## How it works for you
 
@@ -23,6 +25,9 @@ PDF のリンクで別のページに飛んだあとに出る「Back to page N�
   every time you open the slider, just left of "Back to page" (at the right end
   when there is no return page). It opens the page overview, the same view as
   "..." menu > "Page overview"; tap a thumbnail to go to that page.
+- The scroll-to-top button (an up arrow) is shown just left of those buttons
+  only when the view is not at the top of the page. It moves the view to the
+  top in one step. The slider then hides 4 seconds after the last press.
 
 ## Install
 
@@ -61,9 +66,10 @@ Use only one of these, as they modify the same function:
 ## How it works
 
 The patch replaces the function that shows the bar with an empty function, and
-adds a small item that remembers the return page and two buttons shown with the
-page slider ("Back to page" and "Page overview", which calls the document
-view's own function for opening the page overview). It contains only hashed identifiers and no reMarkable code.
+adds a small item that remembers the return page and three buttons shown with
+the page slider ("Back to page"; "Page overview", which calls the document
+view's own function for opening the page overview; and the scroll-to-top
+button, which calls the view's own function that only moves the view). It contains only hashed identifiers and no reMarkable code.
 
 ## License
 

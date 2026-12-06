@@ -48,10 +48,11 @@
 <section class="band alt" id="before"><div class="wrap">
   <div class="warnbox">
     <h2>Read this before you start</h2>
+    <p class="alert">⚠ On the Paper Pro and Paper Pro Move, turning on developer mode erases everything on the tablet (factory reset).<span>Sync or back up your notebooks before you continue.</span></p>
     <ul>
       <li><b>Everything here is entirely at your own risk. The authors and contributors of rm-tweaks accept no liability and will not compensate you for any loss or damage arising from these instructions or files, including data loss, a damaged or unbootable device, or loss of manufacturer warranty coverage.</b> By following them, you agree to the <a href="/en/#disclaimer">disclaimer</a>.</li>
       <li>This is not an official reMarkable feature and is not supported by reMarkable. Problems caused by developer mode are not covered by the manufacturer’s warranty.</li>
-      <li><b>Paper Pro and Paper Pro Move need developer mode, and turning it on factory-resets the device.</b> Make sure your notebooks are synced or backed up first. The reMarkable 2 allows SSH access without developer mode.</li>
+      <li>Paper Pro and Paper Pro Move need developer mode (which erases the tablet, as warned above). The reMarkable 2 allows SSH access without developer mode.</li>
       <li><b>This page is for OS 3.29.</b> Install tweaks using their OS 3.29 pages as well.</li>
       <li>XOVI stops when the tablet reboots, and the tablet returns to stock. This is by design, for safety.</li>
     </ul>
@@ -67,7 +68,8 @@
     <li><h3>Check your OS version</h3>
       <p>In the tablet’s settings, open the software information and check the version. <b>If it is not 3.29, do not use the steps on this page</b>; open your version’s page from the <a href="/en/setup/">list of versions</a>.</p></li>
     <li><h3>Turn on developer mode (Paper Pro and Move only)</h3>
-      <p>Skip this if it is already on. Follow reMarkable’s official instructions (<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a> / <a href="https://developer.remarkable.com/documentation/developer-mode">developer documentation</a>). <b>Turning it on factory-resets the device.</b></p></li>
+      <p class="alert">⚠ Turning it on erases everything on the tablet (factory reset).<span>Sync or back up your notebooks before you continue.</span></p>
+      <p>Skip this if it is already on. Follow reMarkable’s official instructions (<a href="https://support.remarkable.com/s/article/Developer-mode">Developer mode</a> / <a href="https://developer.remarkable.com/documentation/developer-mode">developer documentation</a>).</p></li>
     <li><h3>Find the SSH password and connect</h3>
       <p>The password and IP addresses are shown in the tablet’s settings (see the <a href="https://remarkable.guide/guide/access/ssh.html">remarkable.guide SSH page</a> for where). With the USB cable connected, run:</p>
       <div class="cmd"><span class="where pc">Computer</span><pre>ssh root@10.11.99.1</pre></div>

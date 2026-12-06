@@ -15,12 +15,16 @@
   extension with conflicts must contain the placeholder; otherwise the build stops.
 - Adds THEME_HEAD just before </head> of every page, so a light/dark choice saved
   by the button in assets/site.js applies before the page is drawn (no flash).
+- Adds "?v=<hash of the file>" to the links to /assets/style.css and
+  /assets/site.js, so a browser that cached an older copy loads the new one as
+  soon as the file changes. The build stops if a page links them in another way.
 
 Standard library only. Used as the Cloudflare Pages build command:
     python3 tools/build.py      (build output directory: site)
 Local preview:
     python3 tools/build.py && python3 -m http.server -d site 8000
 """
+import hashlib
 import html
 import json
 import re
@@ -51,6 +55,31 @@ CONFLICTS_PLACEHOLDER = re.compile(r"\{\{REMOVE_CONFLICTS:([a-z0-9-]+)\}\}")
 THEME_HEAD = ("<script>try{var t=localStorage.getItem('rm-tweaks-theme');"
               "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}"
               "catch(e){}</script>\n")
+
+
+ASSETS = ("style.css", "site.js")
+
+
+def versioned_assets() -> dict:
+    """Map each asset link as written in the pages to the same link with a
+    version mark taken from the file's contents."""
+    links = {}
+    for name in ASSETS:
+        digest = hashlib.sha256((WEB / "assets" / name).read_bytes()).hexdigest()[:10]
+        links[f"/assets/{name}\""] = f"/assets/{name}?v={digest}\""
+    return links
+
+
+def add_asset_versions(text: str, page: Path, links: dict) -> str:
+    """Add the version marks. Stop if an asset is linked in a form we do not
+    rewrite (for example already with a query), so no page keeps a stale link."""
+    for plain, versioned in links.items():
+        text = text.replace(plain, versioned)
+    for name in ASSETS:
+        for m in re.finditer(r"/assets/" + re.escape(name) + r"[^\"]*\"", text):
+            if "?v=" not in m.group(0):
+                raise SystemExit(f"{page.relative_to(OUT)}: unexpected link {m.group(0)}")
+    return text
 
 
 def extension_names() -> list:
@@ -115,8 +144,10 @@ def main() -> int:
     shutil.copytree(WEB, OUT)
     shutil.copytree(EXT, OUT / "extensions")
 
+    asset_links = versioned_assets()
     for page in OUT.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
+        text = add_asset_versions(text, page, asset_links)
         text = text.replace("{{REPO_URL}}", repo_url)
         text = CONFLICTS_PLACEHOLDER.sub(
             lambda m: html.escape(remove_conflicts_command(m.group(1))), text)

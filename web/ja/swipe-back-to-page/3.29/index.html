@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>スワイプで Back to page（OS 3.29）— rm-tweaks</title>
-<meta name="description" content="reMarkable OS 3.29 で、PDF のリンクをたどったあとに出る「Back to page N」の帯を消し、下からスワイプしたときだけページのスライドバーの上に「Back to page」と、ページの一覧（Page overview）を開くボタンを出す XOVI 拡張。PDF でも標準のノートでも使えます。">
+<meta name="description" content="reMarkable OS 3.29 で、PDF のリンクをたどったあとに出る「Back to page N」の帯を消し、下からスワイプしたときだけページのスライドバーの上に「Back to page」と、ページの一覧（Page overview）を開くボタン、ページの一番上へ戻るボタンを出す XOVI 拡張。PDF でも標準のノートでも使えます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
@@ -23,7 +23,7 @@
   <div class="grid">
     <div>
       <h1>スワイプで Back to page（OS 3.29）</h1>
-      <p>PDF のリンクで別のページに飛ぶと、画面の下に「Back to page N」の帯が出て、手書きの邪魔になります。この拡張機能は、その帯を出さないようにします。戻りたいときは、画面の下から上へスワイプしてページのスライドバーを出すと、その上に黒い「Back to page N」が出ます。PDF でも標準のノートでも、ページを移ったあとなら使えます。その左隣には、ページの一覧（右上のメニューの Page overview と同じ画面）を開くボタンも出ます。</p>
+      <p>PDF のリンクで別のページに飛ぶと、画面の下に「Back to page N」の帯が出て、手書きの邪魔になります。この拡張機能は、その帯を出さないようにします。戻りたいときは、画面の下から上へスワイプしてページのスライドバーを出すと、その上に黒い「Back to page N」が出ます。PDF でも標準のノートでも、ページを移ったあとなら使えます。その左隣には、ページの一覧（右上のメニューの Page overview と同じ画面）を開くボタンも出ます。下へスクロールしているときは、さらにその左隣に、ページの一番上へ一度に戻る矢印のボタンが出ます。</p>
       <p>このページは <b>OS 3.29 のタブレット用</b>です。ほかの版の方は<a href="/ja/swipe-back-to-page/" style="color:#fff">版の一覧</a>から自分の版のページを開いてください。</p>
     </div>
     <div class="pic" aria-hidden="true"><svg viewBox="0 0 240 320">
@@ -33,10 +33,12 @@
       <g stroke="#c9d3ce" stroke-width="2"><line x1="48" y1="70" x2="192" y2="70"/><line x1="48" y1="96" x2="192" y2="96"/><line x1="48" y1="122" x2="192" y2="122"/><line x1="48" y1="148" x2="192" y2="148"/></g>
       <path d="M52 62c10-8 20 6 30-2s18 4 28-2" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M52 114c14-6 26 4 40-1" fill="none" stroke="#0b0b10" stroke-width="2.5" stroke-linecap="round"/>
-      <rect x="86" y="200" width="110" height="28" rx="6" fill="#0b0b10"/>
-      <text x="141" y="219" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">Back to page 3</text>
-      <rect x="54" y="200" width="28" height="28" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
-      <g fill="none" stroke="#0b0b10" stroke-width="1.5"><rect x="61" y="207" width="6" height="6"/><rect x="69" y="207" width="6" height="6"/><rect x="61" y="215" width="6" height="6"/><rect x="69" y="215" width="6" height="6"/></g>
+      <rect x="100" y="200" width="96" height="28" rx="6" fill="#0b0b10"/>
+      <text x="148" y="218.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#fff">Back to page 3</text>
+      <rect x="68" y="200" width="28" height="28" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
+      <g fill="none" stroke="#0b0b10" stroke-width="1.5"><rect x="75" y="207" width="6" height="6"/><rect x="83" y="207" width="6" height="6"/><rect x="75" y="215" width="6" height="6"/><rect x="83" y="215" width="6" height="6"/></g>
+      <rect x="36" y="200" width="28" height="28" rx="6" fill="#fff" stroke="#0b0b10" stroke-width="2"/>
+      <path d="M50 222v-14m-5 5 5-5 5 5" fill="none" stroke="#0b0b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       <rect x="44" y="240" width="152" height="40" rx="6" fill="#f7f8f6" stroke="#0b0b10" stroke-width="2"/>
       <line x1="56" y1="262" x2="184" y2="262" stroke="#0b0b10" stroke-width="2"/>
       <circle cx="96" cy="262" r="7" fill="#211e1c" stroke="#0b0b10" stroke-width="2"/>
@@ -68,7 +70,13 @@
     <li>別の書類を開くと、戻り先は忘れます（その書類でページを移るまで、黒い「Back to page」は出ません）。</li>
     <li>スワイプしたときは毎回、右上のメニューと同じ四角4つのアイコンのボタン（白地に黒い枠）も出ます。黒い「Back to page」があればそのすぐ左隣、無ければ右端です。</li>
     <li>アイコンのボタンを押すと、ページの一覧（右上のメニューの Page overview と同じ画面）が開き、スライドバーは閉じます。縮小版をタップすると、そのページへ移ります。</li>
+    <li>ページを下へスクロールしているときは、上向きの矢印のボタンも出ます（四角4つのアイコンのすぐ左隣）。押すと、ページの一番上へ一度に戻ります。電子ペーパーで少しずつ上へ戻るのを待たずに済みます。</li>
+    <li>矢印のボタンは、ページの一番上にいるときは出ません。押したあとは、最後に押してから約4秒でスライドバーと一緒に消えます。</li>
   </ul>
+  <figure style="margin:20px auto 0;max-width:300px;text-align:center">
+    <img src="/files/swipe-back-to-page/screen-3.29.png" width="720" height="1278" alt="タブレットの画面。下のスライドバーの上に、左から上向きの矢印のボタン、四角4つのアイコンのボタン、黒い「Back to page 1」が並んでいる" style="width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff" loading="lazy">
+    <figcaption class="legend">下へスクロールしてからスワイプしたときの画面（Paper Pro Move・OS 3.29.1.0）</figcaption>
+  </figure>
 </div></section>
 
 <section class="band alt" id="tested"><div class="wrap">
@@ -80,7 +88,7 @@
       <tr><td class="nowrap">2026-12-06</td><td>Paper Pro Move</td><td class="nowrap">3.29.1.0</td><td class="nowrap">0.3.3-r3</td><td>xovi-extensions 19.0.1</td></tr>
     </tbody>
   </table>
-  <div class="note"><b>これ以外の組み合わせでは確認していません。</b>Paper Pro や reMarkable 2 の 3.29、3.29.1.0 以外の 3.29 でも動く見込みはありますが、未確認です。画面の大きさが違う端末では、黒い「Back to page」やアイコンのボタンの位置や、スライドバーのつまみの動きがずれるかもしれません。</div>
+  <div class="note"><b>これ以外の組み合わせでは確認していません。</b>Paper Pro や reMarkable 2 の 3.29、3.29.1.0 以外の 3.29 でも動く見込みはありますが、未確認です。画面の大きさが違う端末では、黒い「Back to page」やアイコン・矢印のボタンの位置や、スライドバーのつまみの動きがずれるかもしれません。</div>
 </div></section>
 
 <section class="band" id="before"><div class="wrap">
@@ -110,7 +118,7 @@
       <p class="legend">ファイルで受け取りたい場合は <a href="/downloads/swipe-back-to-page-3.29.zip">zip をダウンロード</a>（.qmd・LICENSE・README 入り）して、<code>scp swipeBackToPage.qmd root@10.11.99.1:/home/root/xovi/exthome/qt-resource-rebuilder/</code> でコピーしても同じです。</p></li>
     <li><h3>XOVI を起動して確かめる</h3>
       <div class="cmd"><span class="where rm">タブレット</span><pre>xovi/start</pre></div>
-      <p>画面が一度消えて立ち上がり直します。リンクのある PDF を開いてリンクをタップし、<b>下に帯が出ないこと</b>、そのあと下から上へスワイプして<b>スライドバーの上に黒い「Back to page N」と、その左隣にアイコンのボタンが出ること</b>を確かめます。</p></li>
+      <p>画面が一度消えて立ち上がり直します。リンクのある PDF を開いてリンクをタップし、<b>下に帯が出ないこと</b>、そのあと下から上へスワイプして<b>スライドバーの上に黒い「Back to page N」と、その左隣にアイコンのボタンが出ること</b>を確かめます。長いページで下へスクロールしてからスワイプすると、さらに左に<b>矢印のボタン</b>が出ます。</p></li>
   </ol>
 </div></section>
 
@@ -138,7 +146,7 @@ systemctl restart xochitl</pre></div>
 
 <section class="band" id="file"><div class="wrap">
   <h2>ファイルの中身</h2>
-  <p>置き場所は <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code> です。「Back to page」の帯を表示する関数を何もしない関数に置き換え、戻り先のページを覚える部品と、スライドバーの上に出す2つのボタン（Back to page と、書類の画面にもともとある「ページの一覧を開く」関数を呼ぶボタン）を足しています。数字は画面の部品の名前を変換したもので、reMarkable 社のプログラムそのものは含んでいません。</p>
+  <p>置き場所は <code>/home/root/xovi/exthome/qt-resource-rebuilder/</code> です。「Back to page」の帯を表示する関数を何もしない関数に置き換え、戻り先のページを覚える部品と、スライドバーの上に出す3つのボタン（Back to page と、書類の画面にもともとある「ページの一覧を開く」関数を呼ぶボタンと、表示の位置だけを動かす関数で一番上へ戻すボタン）を足しています。数字は画面の部品の名前を変換したもので、reMarkable 社のプログラムそのものは含んでいません。</p>
   <div class="cmd"><pre data-qmd-src="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd"></pre></div>
   <p><a href="/extensions/swipe-back-to-page/3.29/swipeBackToPage.qmd">ファイル単体</a> ・ <a href="/downloads/swipe-back-to-page-3.29.zip">zip をダウンロード</a></p>
 </div></section>

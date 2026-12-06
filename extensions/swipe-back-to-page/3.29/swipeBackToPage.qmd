@@ -6,6 +6,9 @@
 ; shown just left of "Back to page" (at the right end when "Back to page" is not
 ; shown). It opens the page overview (the same view as the "..." menu >
 ; "Page overview") and closes the slider.
+; While the slider is open and the view is not at the standard top position, a
+; "scroll to top" button (an up arrow) is shown just left of those buttons. It
+; moves the view to the top of the page and keeps the zoom.
 ;
 ; The return page is the page you were on just before the last page change,
 ; however the page changed (link, page turn, "Back to page"):
@@ -25,7 +28,8 @@
 ;
 ; Changes from the original works: a new extension combining the bar hiding of
 ; hideBackToPageBar.qmd with a "Back to page" button shown with the page slider
-; (rm-tweaks, 2026-12-06), and a "Page overview" button (rm-tweaks, 2026-12-06).
+; (rm-tweaks, 2026-12-06), a "Page overview" button (rm-tweaks, 2026-12-06),
+; and a "scroll to top" button (rm-tweaks, 2026-12-06).
 ; Tested on reMarkable Paper Pro Move, OS 3.29.1.0.
 ;
 ; Requires: XOVI + qt-resource-rebuilder (https://github.com/asivery/rm-xovi-extensions)
@@ -203,6 +207,56 @@ AFFECT [[1224665461898798997]]
                     rmtSwipeBack.lastKey = rmtSwipeBack.curKey;
                 }
                 Component.onCompleted: rmtSwipeBack.lastKey = rmtSwipeBack.curKey
+
+                // Scroll to top, keeping the zoom.
+                // Checked on 3.29.1.0: moveViewBy(Qt.point(0, dots)) moves the view by
+                // screen dots, a positive value toward the top. The standard top position
+                // (where resetViewport lands, below the toolbar) is where the top of the
+                // visible area, center.y - height / 2 / scale, is 0. Above it (pulled
+                // down past the top while zoomed) the value is negative, and the button
+                // moves the view back to that position.
+                property bool canScrollToTop: false
+                property bool awayFromTop: false
+                function topDots() {
+                    try {
+                        var tm = sceneView.tileManager;
+                        return (tm.center.y - sceneView.height / 2 / tm.scale) * tm.scale;
+                    } catch (e) {}
+                    return 0;
+                }
+                function refreshTop() {
+                    var ok = false;
+                    try {
+                        ok = typeof sceneView.tileManager.moveViewBy === "function";
+                    } catch (e) {}
+                    rmtSwipeBack.canScrollToTop = ok;
+                    rmtSwipeBack.awayFromTop = ok && Math.abs(rmtSwipeBack.topDots()) >= 1;
+                }
+                function scrollToTop() {
+                    if (!rmtSwipeBack.canScrollToTop) return;
+                    var dy = rmtSwipeBack.topDots();
+                    if (Math.abs(dy) >= 1) {
+                        try {
+                            sceneView.tileManager.moveViewBy(Qt.point(0, dy));
+                        } catch (e) {}
+                    }
+                    rmtSwipeBack.refreshTop();
+                    rmtSwipeBack.restartAutoHide();
+                }
+                // The position is checked when the slider opens and every 0.5 s
+                // while it is open (it can change by scrolling or "Back to page").
+                property bool sliderShown: pageSlider.visible
+                onSliderShownChanged: {
+                    if (rmtSwipeBack.sliderShown) rmtSwipeBack.refreshTop();
+                }
+                Timer {
+                    interval: 500
+                    repeat: true
+                    running: pageSlider.visible
+                    onTriggered: {
+                        rmtSwipeBack.refreshTop();
+                    }
+                }
             }
         }
     END TRAVERSE
@@ -266,6 +320,42 @@ AFFECT [[1224665461898798997]]
                 MouseArea {
                     anchors.fill: parent
                     onClicked: () => rmtSwipeBack.openOverview()
+                }
+            }
+            // Scroll-to-top button: an up arrow (qrc:/ark/icons/arrow_up, loads on
+            // 3.29.1.0) in the same frame, just left of "Page overview" (or of
+            // "Back to page", or at the right end). Only when not at the top.
+            Rectangle {
+                id: rmtTopButton
+                visible: pageSlider.visible && rmtSwipeBack.awayFromTop
+                anchors.bottom: pageSlider.top
+                anchors.bottomMargin: 12
+                anchors.right: {
+                    if (rmtOverviewButton.visible) return rmtOverviewButton.left;
+                    if (rmtSwipeBackBar.visible) return rmtSwipeBackBar.left;
+                    return pageSlider.right;
+                }
+                anchors.rightMargin: {
+                    if (rmtOverviewButton.visible || rmtSwipeBackBar.visible) return 12;
+                    return 40;
+                }
+                height: 74
+                width: 74
+                z: 100000
+                radius: 12
+                color: "white"
+                border.color: "black"
+                border.width: 3
+                Image {
+                    anchors.centerIn: parent
+                    width: 44
+                    height: 44
+                    fillMode: Image.PreserveAspectFit
+                    source: "qrc:/ark/icons/arrow_up"
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: () => rmtSwipeBack.scrollToTop()
                 }
             }
         }
